@@ -1,0 +1,9 @@
+LifeAdmin AI
+Documento de teste.
+
+Conta de energia:
+Valor: R$ 342,80
+Vencimento: 25/10/2026
+
+Observação:
+O valor aumentou em relação ao mês anterior.
