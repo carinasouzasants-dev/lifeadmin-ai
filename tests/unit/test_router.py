@@ -1,15 +1,7 @@
-from io import BytesIO
-
 import pytest
 
-
-from src.documents.document_router import read_document
-
-
-class FakeUploadedFile(BytesIO):
-    def __init__(self, content: bytes, name: str):
-        super().__init__(content)
-        self.name = name
+from src.documents.router import read_document
+from tests.support import FakeUploadedFile
 
 
 def test_read_txt_document():
@@ -37,10 +29,7 @@ def test_read_csv_document():
 
 
 def test_unsupported_document():
-    file = FakeUploadedFile(
-        b"arquivo desconhecido",
-        "teste.docx",
-    )
+    file = FakeUploadedFile(b"arquivo desconhecido", "teste.docx")
 
     with pytest.raises(ValueError):
         read_document(file)

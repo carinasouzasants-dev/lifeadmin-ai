@@ -2,12 +2,11 @@ from io import BytesIO
 
 from reportlab.pdfgen import canvas
 
-from src.documents.pdf_reader import read_pdf_file
+from src.documents.readers.pdf_reader import read_pdf_file
 
 
 def test_read_pdf_file_extracts_text(tmp_path):
     pdf_path = tmp_path / "teste.pdf"
-
     pdf = canvas.Canvas(str(pdf_path))
     pdf.drawString(100, 750, "LifeAdmin AI")
     pdf.drawString(100, 730, "Conta de energia: R$ 342,80")

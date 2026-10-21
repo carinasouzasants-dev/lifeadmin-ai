@@ -1,0 +1,1 @@
+"""LifeAdmin AI application package."""
