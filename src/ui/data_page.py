@@ -6,13 +6,10 @@ from src.data.service import format_number, summarize_dataframe
 from src.documents.service import is_dataset
 from src.ui.chrome import render_empty_state, render_workspace_header
 
-
 def render_data() -> None:
-    """Render the structured data workspace."""
-
     render_workspace_header(
-        title="Data",
-        subtitle="Explore structured datasets uploaded to LifeAdmin AI.",
+        title="Dados",
+        subtitle="Explore as planilhas enviadas ao LifeAdmin.",
     )
 
     datasets = [
@@ -22,16 +19,13 @@ def render_data() -> None:
     ]
 
     if not datasets:
-        render_empty_state("No structured datasets have been uploaded yet.")
+        render_empty_state("Nenhuma planilha foi enviada ainda.")
         return
 
     for dataset in datasets:
         render_dataset(dataset)
 
-
 def render_dataset(dataset: dict) -> None:
-    """Render one table, its calculated profile and the rows."""
-
     name = escape(dataset["name"])
     file_type = escape(dataset["type"])
     content = dataset["content"]
@@ -44,33 +38,32 @@ def render_dataset(dataset: dict) -> None:
             </div>
 
             <div class="data-card-subtitle">
-                {file_type} · Available to AI
+                {file_type} · Disponível para a IA
             </div>
         </div>
         """
     )
 
     if not hasattr(content, "shape"):
-        st.warning("This dataset could not be displayed as a table.")
+        st.warning("Esta planilha não pôde ser exibida como tabela.")
         return
 
     rows, columns = content.shape
     summary = summarize_dataframe(content)
 
-    st.caption(f"{rows} rows · {columns} columns")
+    st.caption(f"{rows} linhas · {columns} colunas")
     _render_numeric_cards(summary)
     _render_breakdown(summary)
     st.dataframe(content, width="stretch", hide_index=True)
-
 
 def _render_numeric_cards(summary) -> None:
     if not summary.numeric:
         st.html(
             """
             <div class="data-card">
-                <div class="data-card-title">No numeric summary</div>
+                <div class="data-card-title">Sem resumo numérico</div>
                 <div class="data-card-subtitle">
-                    This dataset has no numeric columns to aggregate.
+                    Esta planilha não tem colunas numéricas para somar.
                 </div>
             </div>
             """
@@ -83,16 +76,15 @@ def _render_numeric_cards(summary) -> None:
             <div class="data-card">
                 <div class="data-card-title">{escape(column.column)}</div>
                 <div class="data-card-subtitle">
-                    Calculated from the full dataset · {column.count} values
+                    Calculado na planilha inteira · {column.count} valores
                 </div>
-                <div class="status-item">Sum · {format_number(column.total)}</div>
-                <div class="status-item">Mean · {format_number(column.mean)}</div>
-                <div class="status-item">Min · {format_number(column.minimum)}</div>
-                <div class="status-item">Max · {format_number(column.maximum)}</div>
+                <div class="status-item">Soma · {format_number(column.total)}</div>
+                <div class="status-item">Média · {format_number(column.mean)}</div>
+                <div class="status-item">Mínimo · {format_number(column.minimum)}</div>
+                <div class="status-item">Máximo · {format_number(column.maximum)}</div>
             </div>
             """
         )
-
 
 def _render_breakdown(summary) -> None:
     if not summary.breakdown:
@@ -105,7 +97,7 @@ def _render_breakdown(summary) -> None:
         for item in summary.breakdown
     )
     title = (
-        f"{summary.breakdown_value_column} by "
+        f"{summary.breakdown_value_column} por "
         f"{summary.breakdown_category_column}"
     )
 
@@ -114,7 +106,7 @@ def _render_breakdown(summary) -> None:
         <div class="data-card">
             <div class="data-card-title">{escape(title)}</div>
             <div class="data-card-subtitle">
-                Top categories · calculated in Python
+                Maiores categorias · calculado em Python
             </div>
             {rows}
         </div>

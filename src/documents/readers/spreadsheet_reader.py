@@ -8,31 +8,20 @@ BRAZILIAN_DECIMAL = re.compile(
     r"^\s*-?\d{1,3}(?:\.\d{3})*,\d+\s*$|^\s*-?\d+,\d+\s*$"
 )
 
-
 def read_csv_file(file: BinaryIO) -> pd.DataFrame:
-    """Read a CSV file into a DataFrame.
-
-    The separator is chosen from the file itself. A semicolon file is kept
-    intact, and Brazilian decimal commas in text columns become numbers.
-    """
-
+    # Tem arquivo que separa coluna com ";". A vírgula também pode ser o decimal.
     text = _decode(file)
     separator = ";" if text.count(";") > text.count(",") else ","
     frame = pd.read_csv(StringIO(text), sep=separator)
     return normalize_decimal_columns(frame)
 
-
 def read_excel_file(file: BinaryIO) -> pd.DataFrame:
-    """Read the first sheet of an Excel file into a DataFrame."""
-
     file.seek(0)
     frame = pd.read_excel(BytesIO(file.read()))
     return normalize_decimal_columns(frame)
 
-
 def normalize_decimal_columns(frame: pd.DataFrame) -> pd.DataFrame:
-    """Convert text columns that use a comma as the decimal mark."""
-
+    # "342,80" continua texto até virar número.
     converted = frame.copy()
 
     for column in converted.columns:
@@ -59,7 +48,6 @@ def normalize_decimal_columns(frame: pd.DataFrame) -> pd.DataFrame:
 
     return converted
 
-
 def _decode(file: BinaryIO) -> str:
     file.seek(0)
     raw = file.read()
@@ -68,7 +56,6 @@ def _decode(file: BinaryIO) -> str:
         return raw.decode("utf-8-sig")
     except UnicodeDecodeError:
         return raw.decode("latin-1")
-
 
 def _parse_brazilian_decimal(value: object) -> object:
     if value is None or (isinstance(value, float) and pd.isna(value)):

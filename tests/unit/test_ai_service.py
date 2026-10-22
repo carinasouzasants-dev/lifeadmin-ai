@@ -15,8 +15,8 @@ def test_prompt_keeps_the_evidence_rules():
     )
 
     assert "Qual é o valor?" in prompt
-    assert "Do not invent facts" in prompt
-    assert "calculated by the application" in prompt
+    assert "Não invente" in prompt
+    assert "calculado pelo aplicativo" in prompt
 
 
 def test_question_without_sources_does_not_call_the_model():
@@ -74,5 +74,5 @@ def test_dataset_profile_is_included_even_when_rows_are_long():
     evidence = collect_evidence("Qual é a soma?", [dataset])
     combined = "\n".join(item.content for item in evidence)
 
-    assert "sum=530.10" in combined
-    assert "Calculated by the application" in combined
+    assert "soma=530.10" in combined
+    assert "Calculado pelo aplicativo" in combined

@@ -7,10 +7,7 @@ from src.documents.service import DocumentIngestionError, ingest_file, is_datase
 from src.tasks.service import pending_tasks
 from src.ui.state import ensure_tasks_synced
 
-
 def render_sidebar() -> None:
-    """Render navigation, uploads and session status."""
-
     ensure_tasks_synced()
 
     with st.sidebar:
@@ -19,31 +16,25 @@ def render_sidebar() -> None:
         render_sources()
         render_status()
 
-
 def render_brand() -> None:
-    """Render the LifeAdmin brand."""
-
     st.html(
         """
         <div>
             <div class="brand-title">✦ LifeAdmin</div>
-            <div class="brand-subtitle">AI workspace</div>
+            <div class="brand-subtitle">assistente com IA</div>
         </div>
         """
     )
     st.html('<div class="sidebar-divider"></div>')
 
-
 def render_workspace_navigation() -> None:
-    """Render workspace navigation buttons."""
-
-    st.html('<div class="sidebar-section">Workspace</div>')
+    st.html('<div class="sidebar-section">Área</div>')
 
     navigation = [
-        ("⌂  Overview", "Overview", "overview_button"),
-        ("▣  Documents", "Documents", "documents_button"),
-        ("◫  Data", "Data", "data_button"),
-        ("✓  Tasks", "Tasks", "tasks_button"),
+        ("⌂  Visão geral", "Overview", "overview_button"),
+        ("▣  Documentos", "Documents", "documents_button"),
+        ("◫  Dados", "Data", "data_button"),
+        ("✓  Tarefas", "Tasks", "tasks_button"),
     ]
 
     for label, workspace, key in navigation:
@@ -51,10 +42,7 @@ def render_workspace_navigation() -> None:
             st.session_state.active_workspace = workspace
             st.rerun()
 
-
 def render_sources() -> None:
-    """Render source upload and the list of sources in this session."""
-
     st.html('<div class="sidebar-divider"></div>')
 
     document_count = len(st.session_state.processed_documents)
@@ -62,19 +50,18 @@ def render_sources() -> None:
     st.html(
         f"""
         <div class="sources-heading">
-            <div class="sources-title">Sources</div>
+            <div class="sources-title">Fontes</div>
             <div class="sources-count">{document_count}</div>
         </div>
 
         <div class="sources-description">
-            Upload documents and datasets for LifeAdmin
-            to investigate.
+            Envie documentos e planilhas para o LifeAdmin investigar.
         </div>
         """
     )
 
     uploaded_files = st.file_uploader(
-        "Upload sources",
+        "Enviar fontes",
         type=list(SUPPORTED_EXTENSIONS),
         accept_multiple_files=True,
         label_visibility="collapsed",
@@ -83,10 +70,7 @@ def render_sources() -> None:
     process_uploaded_files(uploaded_files)
     _render_source_list()
 
-
 def render_status() -> None:
-    """Render document, dataset and pending-task counts."""
-
     document_count = len(st.session_state.processed_documents)
     dataset_count = sum(
         1
@@ -94,17 +78,17 @@ def render_status() -> None:
         if is_dataset(document)
     )
     pending_count = len(pending_tasks(st.session_state.tasks))
-    document_label = "document" if document_count == 1 else "documents"
-    data_label = _count_label(dataset_count, "dataset", "datasets", "No data")
+    document_label = "documento" if document_count == 1 else "documentos"
+    data_label = _count_label(dataset_count, "planilha", "planilhas", "Nenhum dado")
     task_label = _count_label(
         pending_count,
-        "pending task",
-        "pending tasks",
-        "No pending tasks",
+        "tarefa pendente",
+        "tarefas pendentes",
+        "Nenhuma tarefa pendente",
     )
 
     st.html('<div class="sidebar-divider"></div>')
-    st.html('<div class="status-title">Status</div>')
+    st.html('<div class="status-title">Situação</div>')
     st.html(
         f"""
         <div class="status-item">
@@ -121,10 +105,7 @@ def render_status() -> None:
         """
     )
 
-
 def process_uploaded_files(uploaded_files) -> None:
-    """Read new uploads into the session and skip names already stored."""
-
     if not uploaded_files:
         return
 
@@ -135,13 +116,14 @@ def process_uploaded_files(uploaded_files) -> None:
     added_new_file = False
 
     for uploaded_file in uploaded_files:
+        # Esse nome de arquivo já está na sessão.
         if uploaded_file.name in existing_names:
             continue
 
         try:
             document = ingest_file(uploaded_file)
         except DocumentIngestionError as error:
-            st.error(f"Could not process {uploaded_file.name}: {error}")
+            st.error(f"Não foi possível processar {uploaded_file.name}: {error}")
             continue
 
         st.session_state.processed_documents.append(document)
@@ -152,18 +134,17 @@ def process_uploaded_files(uploaded_files) -> None:
         ensure_tasks_synced()
         st.rerun()
 
-
 def _render_source_list() -> None:
     if not st.session_state.processed_documents:
         st.html(
             """
             <div class="source-empty">
                 <div class="source-empty-title">
-                    No sources yet
+                    Nenhuma fonte ainda
                 </div>
 
                 <div class="source-empty-text">
-                    Upload a document to start investigating.
+                    Envie um documento para começar.
                 </div>
             </div>
             """
@@ -171,10 +152,10 @@ def _render_source_list() -> None:
         return
 
     for source in st.session_state.processed_documents:
-        availability = "Available to AI"
+        availability = "Disponível para a IA"
 
         if source.get("warning"):
-            availability = "Needs attention"
+            availability = "Precisa de atenção"
 
         st.html(
             f"""
@@ -189,7 +170,6 @@ def _render_source_list() -> None:
             </div>
             """
         )
-
 
 def _count_label(count: int, singular: str, plural: str, empty: str) -> str:
     if count == 0:

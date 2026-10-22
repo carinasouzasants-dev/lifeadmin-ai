@@ -16,7 +16,7 @@ def test_numeric_profile_uses_the_whole_table_and_skips_ids():
     profile = render_profile(summary, excerpt_row_limit=2)
 
     assert [column.column for column in summary.numeric] == ["valor"]
-    assert profile.count("sum=530.10") == 1
+    assert profile.count("soma=530.10") == 1
     assert "energia: 342.80" in profile
-    assert "first 2 rows" in profile
+    assert "primeiras 2 linhas" in profile
     assert summary.breakdown[0].category == "energia"

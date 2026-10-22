@@ -55,29 +55,19 @@ STOPWORDS = frozenset(
     }
 )
 
-
 @dataclass(frozen=True)
 class TextChunk:
-    """A retrievable piece of one source."""
-
     source_name: str
     text: str
     position: int
-
 
 def retrieve_chunks(
     question: str,
     chunks: list[TextChunk],
     top_k: int = 4,
 ) -> list[TextChunk]:
-    """Return the chunks that share the most terms with the question.
-
-    Matching is lexical: exact tokens, plus a shared stem of four characters
-    so "vence" can find "vencimento". This is not an embedding search. When
-    nothing matches, the first chunks are returned so the model still sees
-    evidence and can say the answer is not there.
-    """
-
+    # Compara as palavras e também o começo delas, para "vence" achar "vencimento".
+    # Se nada combinar, os primeiros trechos ainda vão para o modelo.
     if top_k <= 0 or not chunks:
         return []
 
@@ -98,11 +88,9 @@ def retrieve_chunks(
 
     return selected[:top_k]
 
-
 def _first_chunks(chunks: list[TextChunk], top_k: int) -> list[TextChunk]:
     ordered = sorted(chunks, key=lambda chunk: chunk.position)
     return ordered[:top_k]
-
 
 def _score(query_tokens: list[str], document_tokens: list[str]) -> float:
     if not query_tokens:
@@ -115,14 +103,12 @@ def _score(query_tokens: list[str], document_tokens: list[str]) -> float:
     )
     return hits / len(query_tokens)
 
-
 def _related(left: str, right: str) -> bool:
     if left == right:
         return True
 
-    # "vence" and "vencimento" share the stem "venc", not a full prefix.
+    # Quatro letras iguais bastam. "venc" liga "vence" e "vencimento".
     return _common_prefix_length(left, right) >= PREFIX_MATCH_LENGTH
-
 
 def _common_prefix_length(left: str, right: str) -> int:
     size = min(len(left), len(right))
@@ -133,15 +119,12 @@ def _common_prefix_length(left: str, right: str) -> int:
 
     return index
 
-
 def _query_tokens(text: str) -> list[str]:
     return [token for token in _tokens(text) if token not in STOPWORDS]
-
 
 def _tokens(text: str) -> list[str]:
     folded = _fold(text)
     return TOKEN_PATTERN.findall(folded)
-
 
 def _fold(text: str) -> str:
     normalized = unicodedata.normalize("NFKD", text.casefold())

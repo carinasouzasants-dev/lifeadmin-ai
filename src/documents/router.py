@@ -19,14 +19,12 @@ _READERS = {
     ".xlsx": read_excel_file,
 }
 
-
 def read_document(file: Any) -> str | pd.DataFrame:
-    """Send a file to the reader that matches its extension."""
-
+    # A extensão escolhe o leitor. Quem chama não precisa saber qual é.
     filename = file.name.lower()
     reader = _READERS.get(Path(filename).suffix)
 
     if reader is None:
-        raise ValueError(f"Unsupported file type: {filename}")
+        raise ValueError(f"Tipo de arquivo não suportado: {filename}")
 
     return reader(file)

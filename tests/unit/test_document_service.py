@@ -20,7 +20,7 @@ def test_blank_pdf_warns_that_ocr_may_be_needed(tmp_path):
 
 
 def test_invalid_pdf_fails_with_a_clear_error():
-    with pytest.raises(DocumentIngestionError, match="could not be read"):
+    with pytest.raises(DocumentIngestionError, match="Não foi possível ler"):
         ingest_file(FakeUploadedFile(b"not a pdf", "broken.pdf"))
 
 
@@ -34,5 +34,5 @@ def test_oversized_upload_is_rejected_before_parsing():
 
 
 def test_unsupported_upload_keeps_the_router_message():
-    with pytest.raises(DocumentIngestionError, match="Unsupported file type"):
+    with pytest.raises(DocumentIngestionError, match="não suportado"):
         ingest_file(FakeUploadedFile(b"nope", "notas.docx"))

@@ -3,12 +3,7 @@ def chunk_text(
     size: int = 900,
     overlap: int = 150,
 ) -> list[str]:
-    """Split text into overlapping windows.
-
-    Short documents stay in a single chunk. The overlap keeps a sentence that
-    crosses a boundary available in the next window.
-    """
-
+    # A sobreposição guarda a frase que foi cortada no meio do trecho seguinte.
     if size <= 0:
         raise ValueError("Chunk size must be positive.")
 

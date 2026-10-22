@@ -8,10 +8,8 @@ IDENTIFIER_COLUMNS = frozenset({"id", "codigo", "code", "index", "idx"})
 
 BREAKDOWN_LIMIT = 5
 
-
 def summarize_dataframe(frame: pd.DataFrame) -> DatasetSummary:
-    """Summarize a table with pandas. No model is involved."""
-
+    # A soma é calculada aqui, não pelo modelo.
     column_names = tuple(str(column) for column in frame.columns)
     numeric = tuple(_numeric_summaries(frame))
     value_column = numeric[0].column if numeric else None
@@ -32,39 +30,37 @@ def summarize_dataframe(frame: pd.DataFrame) -> DatasetSummary:
         breakdown_category_column=category_column,
     )
 
-
 def render_profile(
     summary: DatasetSummary,
     excerpt_row_limit: int | None = None,
 ) -> str:
-    """Render a profile that can be quoted as calculated evidence."""
 
-    columns = ", ".join(summary.column_names) if summary.column_names else "(none)"
+    columns = ", ".join(summary.column_names) if summary.column_names else "(nenhuma)"
     lines = [
-        "Calculated by the application over the full dataset.",
-        f"Rows: {summary.row_count}",
-        f"Columns: {columns}",
+        "Calculado pelo aplicativo sobre a planilha inteira.",
+        f"Linhas: {summary.row_count}",
+        f"Colunas: {columns}",
     ]
 
     if excerpt_row_limit is not None and summary.row_count > excerpt_row_limit:
         lines.append(
-            "The table excerpt sent with this profile is limited to the "
-            f"first {excerpt_row_limit} rows. The figures below use every row."
+            "O trecho da tabela enviado com este perfil está limitado às "
+            f"primeiras {excerpt_row_limit} linhas. Os números abaixo usam todas as linhas."
         )
 
     for column in summary.numeric:
         lines.append(
-            f"Numeric column {column.column}: "
-            f"count={column.count}; "
-            f"sum={format_number(column.total)}; "
-            f"mean={format_number(column.mean)}; "
-            f"min={format_number(column.minimum)}; "
-            f"max={format_number(column.maximum)}"
+            f"Coluna numérica {column.column}: "
+            f"quantidade={column.count}; "
+            f"soma={format_number(column.total)}; "
+            f"média={format_number(column.mean)}; "
+            f"mínimo={format_number(column.minimum)}; "
+            f"máximo={format_number(column.maximum)}"
         )
 
     if summary.breakdown and summary.breakdown_category_column and summary.breakdown_value_column:
         lines.append(
-            f"Top {summary.breakdown_category_column} by "
+            f"Maiores {summary.breakdown_category_column} por "
             f"{summary.breakdown_value_column}:"
         )
 
@@ -72,14 +68,12 @@ def render_profile(
             lines.append(f"- {item.category}: {format_number(item.total)}")
 
     if not summary.numeric:
-        lines.append("This dataset has no numeric columns to aggregate.")
+        lines.append("Esta planilha não tem colunas numéricas para somar.")
 
     return "\n".join(lines)
 
-
 def format_number(value: float) -> str:
-    """Format a calculated number without binary-float noise."""
-
+    # Arredonda para a soma não aparecer como 530.099999.
     rounded = round(float(value), 2)
 
     if rounded.is_integer():
@@ -87,13 +81,13 @@ def format_number(value: float) -> str:
 
     return f"{rounded:.2f}"
 
-
 def _numeric_summaries(frame: pd.DataFrame) -> list[NumericSummary]:
     summaries: list[NumericSummary] = []
 
     for column in frame.columns:
         series = frame[column]
 
+        # Coluna de id é código, não valor para somar.
         if _is_identifier(str(column)):
             continue
 
@@ -121,7 +115,6 @@ def _numeric_summaries(frame: pd.DataFrame) -> list[NumericSummary]:
 
     return summaries
 
-
 def _is_identifier(column: str) -> bool:
     folded = unicodedata.normalize("NFKD", column.casefold())
     folded = "".join(
@@ -130,7 +123,6 @@ def _is_identifier(column: str) -> bool:
         if not unicodedata.combining(character)
     )
     return folded in IDENTIFIER_COLUMNS
-
 
 def _first_text_column(frame: pd.DataFrame, skip: set[str]) -> str | None:
     for column in frame.columns:
@@ -145,7 +137,6 @@ def _first_text_column(frame: pd.DataFrame, skip: set[str]) -> str | None:
             return name
 
     return None
-
 
 def _category_totals(
     frame: pd.DataFrame,

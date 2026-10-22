@@ -6,36 +6,29 @@ from src.config import PREVIEW_CHARACTER_LIMIT
 from src.documents.service import content_to_text
 from src.ui.chrome import render_empty_state, render_workspace_header
 
-
 def render_documents() -> None:
-    """Render the document workspace."""
-
     render_workspace_header(
-        title="Documents",
+        title="Documentos",
         subtitle=(
-            "Manage the documents available to LifeAdmin AI. "
-            "These sources can be used when investigating "
-            "your questions."
+            "Documentos disponíveis para o LifeAdmin. "
+            "Eles entram na investigação das suas perguntas."
         ),
     )
 
     documents = st.session_state.processed_documents
 
     if not documents:
-        render_empty_state("No documents have been uploaded yet.")
+        render_empty_state("Nenhum documento foi enviado ainda.")
         return
 
     for document in documents:
         render_document(document)
 
-
 def render_document(document: dict) -> None:
-    """Render one stored source."""
-
     name = escape(document["name"])
     file_type = escape(document["type"])
     warning = document.get("warning")
-    availability = warning or "Available to AI"
+    availability = warning or "Disponível para a IA"
     content = escape(_preview(content_to_text(document["content"])))
 
     st.html(
@@ -53,7 +46,7 @@ def render_document(document: dict) -> None:
     )
 
     with st.expander(
-        f"View content · {document['name']}",
+        f"Ver conteúdo · {document['name']}",
         expanded=False,
     ):
         st.html(
@@ -64,9 +57,8 @@ def render_document(document: dict) -> None:
             """
         )
 
-
 def _preview(text: str) -> str:
     if len(text) <= PREVIEW_CHARACTER_LIMIT:
         return text
 
-    return text[:PREVIEW_CHARACTER_LIMIT] + "\n\n[Preview truncated]"
+    return text[:PREVIEW_CHARACTER_LIMIT] + "\n\n[Prévia cortada]"

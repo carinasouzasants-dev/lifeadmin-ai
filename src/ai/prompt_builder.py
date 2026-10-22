@@ -1,73 +1,67 @@
 from dataclasses import dataclass
 
-
 @dataclass(frozen=True)
 class Evidence:
-    """One piece of material the model is allowed to use."""
-
     source_name: str
     content: str
-
 
 def build_investigation_prompt(
     user_question: str,
     evidence: list[Evidence],
 ) -> str:
-    """Build the evidence-first prompt sent to Gemini."""
-
+    # O modelo usa as fontes e diz quando a informação não está lá.
     document_context = _render_sources(evidence)
 
     return f"""
-You are LifeAdmin AI, an intelligent personal
-information investigation assistant.
+Você é o LifeAdmin, um assistente que investiga
+informações pessoais a partir das fontes enviadas.
 
-Your job is to answer the user's question using
-the provided sources.
+Seu trabalho é responder a pergunta usando essas fontes.
 
-IMPORTANT RULES:
+REGRAS:
 
-1. Use the provided sources as the primary evidence.
-2. Do not invent facts that are not present in the sources.
-3. If the answer is explicitly present, answer it clearly.
-4. If the information is not available, say that it
-   cannot be determined from the provided sources.
-5. Mention the relevant source when useful.
-6. Keep the answer concise but informative.
-7. Answer in the same language used by the user.
-8. A block that says it was calculated by the application
-   is a full-dataset profile computed in Python. Prefer those
-   figures for totals, averages and rankings. A table excerpt
-   may be partial: do not invent rows that were not shown.
-9. If a source says its text could not be extracted, do not
-   guess what that file contains.
-10. Format the answer in Markdown. Use **short labels** in bold
-    and a "- " list when there are several points. Do not leave
-    raw asterisks around a whole sentence.
-11. Mention each source once. Do not repeat the file name on
-    every line.
-12. Summarize. Do not paste large parts of a table or walk
-    through every row.
+1. Use as fontes como evidência principal.
+2. Não invente fatos que não estejam nas fontes.
+3. Se a resposta estiver explícita, responda com clareza.
+4. Se a informação não estiver disponível, diga que
+   não dá para determinar a partir das fontes.
+5. Mencione a fonte relevante quando ajudar.
+6. Seja direto, sem enrolação.
+7. Responda no mesmo idioma da pergunta.
+8. Um bloco que diz que foi calculado pelo aplicativo
+   é o perfil da planilha inteira, feito em Python.
+   Prefira esses números para totais, médias e rankings.
+   O trecho da tabela pode estar incompleto: não invente
+   linhas que não foram mostradas.
+9. Se uma fonte disser que o texto não pôde ser extraído,
+   não chute o que o arquivo contém.
+10. Formate a resposta em Markdown. Use **rótulos curtos**
+    em negrito e uma lista com "- " quando houver vários
+    pontos. Não deixe asteriscos crus em volta de uma frase inteira.
+11. Mencione cada fonte uma vez. Não repita o nome do
+    arquivo em toda linha.
+12. Resuma. Não cole pedaços grandes da tabela nem
+    passe linha por linha.
 
-USER QUESTION:
+PERGUNTA:
 
 {user_question}
 
-AVAILABLE SOURCES:
+FONTES DISPONÍVEIS:
 
 {document_context}
 """.strip()
 
-
 def _render_sources(evidence: list[Evidence]) -> str:
     if not evidence:
-        return "No source excerpts were retrieved."
+        return "Nenhum trecho de fonte foi recuperado."
 
     blocks = []
 
     for item in evidence:
         blocks.append(
-            f"SOURCE: {item.source_name}\n\n"
-            f"CONTENT:\n\n"
+            f"FONTE: {item.source_name}\n\n"
+            f"CONTEÚDO:\n\n"
             f"{item.content.strip()}"
         )
 

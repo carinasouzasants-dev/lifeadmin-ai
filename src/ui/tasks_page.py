@@ -6,17 +6,14 @@ from src.tasks.service import confirmed_tasks, pending_tasks, set_task_status
 from src.ui.chrome import render_empty_state, render_workspace_header
 from src.ui.state import ensure_tasks_synced
 
-
 def render_tasks() -> None:
-    """Render suggested deadlines and the ones the user confirmed."""
-
     ensure_tasks_synced()
 
     render_workspace_header(
-        title="Tasks",
+        title="Tarefas",
         subtitle=(
-            "Deadlines found in your sources stay as suggestions "
-            "until you confirm them."
+            "Prazos encontrados nas fontes ficam como sugestão "
+            "até você confirmar."
         ),
     )
 
@@ -25,22 +22,21 @@ def render_tasks() -> None:
 
     if not suggested and not confirmed:
         if st.session_state.tasks:
-            message = "No open tasks. Dismissed suggestions stay dismissed."
+            message = "Nenhuma tarefa aberta. Sugestão dispensada continua dispensada."
         else:
             message = (
-                "No tasks yet. Upload a document that mentions a deadline, "
-                "then confirm the suggestion here."
+                "Ainda não há tarefas. Envie um documento que mencione um prazo "
+                "e confirme a sugestão aqui."
             )
 
         render_empty_state(message)
         return
 
     if suggested:
-        _render_section("Suggested", suggested, confirmable=True)
+        _render_section("Sugeridas", suggested, confirmable=True)
 
     if confirmed:
-        _render_section("Confirmed", confirmed, confirmable=False)
-
+        _render_section("Confirmadas", confirmed, confirmable=False)
 
 def _render_section(title: str, tasks: list[dict], confirmable: bool) -> None:
     st.html(f'<div class="sidebar-section">{escape(title)}</div>')
@@ -48,12 +44,11 @@ def _render_section(title: str, tasks: list[dict], confirmable: bool) -> None:
     for task in tasks:
         _render_task(task, confirmable)
 
-
 def _render_task(task: dict, confirmable: bool) -> None:
     state = (
-        "inferred from the document · waiting for confirmation"
+        "inferido do documento · aguardando confirmação"
         if confirmable
-        else "inferred from the document · confirmed by you"
+        else "inferido do documento · confirmado por você"
     )
 
     st.html(
@@ -67,7 +62,7 @@ def _render_task(task: dict, confirmable: bool) -> None:
         """
     )
 
-    with st.expander(f"Evidence · {task['source_name']}", expanded=False):
+    with st.expander(f"Evidência · {task['source_name']}", expanded=False):
         st.html(
             f"""
             <div class="document-content">
@@ -83,7 +78,7 @@ def _render_task(task: dict, confirmable: bool) -> None:
 
     with confirm:
         if st.button(
-            "Confirm",
+            "Confirmar",
             key=f"confirm_{task['id']}",
             width="stretch",
         ):
@@ -91,12 +86,11 @@ def _render_task(task: dict, confirmable: bool) -> None:
 
     with dismiss:
         if st.button(
-            "Dismiss",
+            "Dispensar",
             key=f"dismiss_{task['id']}",
             width="stretch",
         ):
             _update(task["id"], "dismissed")
-
 
 def _update(task_id: str, status: str) -> None:
     st.session_state.tasks = set_task_status(

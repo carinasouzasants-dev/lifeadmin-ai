@@ -14,20 +14,17 @@ from src.config import (
 from src.data.service import render_profile, summarize_dataframe
 
 NO_SOURCES_MESSAGE = (
-    "I don't have any sources yet. "
-    "Upload a document or dataset so I can "
-    "investigate your information."
+    "Ainda não tenho fontes. "
+    "Envie um documento ou uma planilha para eu investigar."
 )
 
 NO_EXTRACTABLE_TEXT_MESSAGE = (
-    "These sources do not contain extractable text. "
-    "A scanned PDF may need OCR before it can be investigated."
+    "Essas fontes não têm texto legível. "
+    "Um PDF escaneado pode precisar de OCR antes da investigação."
 )
 
-
 def answer_without_model(documents: list[dict]) -> str | None:
-    """Return a direct answer when calling the model would not help."""
-
+    # Sem texto para ler, não chama o modelo.
     if not documents:
         return NO_SOURCES_MESSAGE
 
@@ -36,13 +33,11 @@ def answer_without_model(documents: list[dict]) -> str | None:
 
     return None
 
-
 def investigate(
     question: str,
     documents: list[dict],
     generate: Callable[[str], str],
 ) -> str:
-    """Answer from retrieved evidence. `generate` performs the model call."""
 
     direct_answer = answer_without_model(documents)
 
@@ -55,10 +50,8 @@ def investigate(
     )
     return generate(prompt)
 
-
 def collect_evidence(question: str, documents: list[dict]) -> list[Evidence]:
-    """Keep dataset profiles and only the text chunks related to the question."""
-
+    # O resumo da tabela sempre entra. O texto vai só nos trechos ligados à pergunta.
     notes: list[Evidence] = []
     profiles: list[Evidence] = []
     chunks: list[TextChunk] = []
@@ -97,7 +90,6 @@ def collect_evidence(question: str, documents: list[dict]) -> list[Evidence]:
     ]
     return notes + profiles + excerpts
 
-
 def has_usable_content(document: dict) -> bool:
     content = document.get("content")
 
@@ -105,7 +97,6 @@ def has_usable_content(document: dict) -> bool:
         return not content.empty
 
     return bool(str(content or "").strip())
-
 
 def _dataframe_excerpt(frame: pd.DataFrame) -> str:
     if frame.empty:

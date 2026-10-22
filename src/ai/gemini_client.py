@@ -20,27 +20,18 @@ TEMPORARY_ERROR_MARKERS = (
     "RESOURCE_EXHAUSTED",
 )
 
-
 def get_gemini_client() -> genai.Client:
-    """Create a Gemini client using the key from the environment."""
-
     api_key = os.getenv("GEMINI_API_KEY")
 
     if not api_key:
         raise RuntimeError(
-            f"GEMINI_API_KEY was not found in {ENV_FILE}."
+            f"GEMINI_API_KEY não foi encontrada em {ENV_FILE}."
         )
 
     return genai.Client(api_key=api_key)
 
-
 def generate_response(prompt: str) -> str:
-    """Generate a text response using Gemini.
-
-    Temporary overload errors are retried with exponential backoff.
-    Configuration errors are raised immediately.
-    """
-
+    # Tenta de novo só quando o Gemini está ocupado. Chave ausente falha na hora.
     client = get_gemini_client()
     last_error: Exception | None = None
 
@@ -53,7 +44,7 @@ def generate_response(prompt: str) -> str:
             text = response.text
 
             if not text:
-                raise RuntimeError("Gemini returned an empty response.")
+                raise RuntimeError("O Gemini devolveu uma resposta vazia.")
 
             return text
 
@@ -74,13 +65,10 @@ def generate_response(prompt: str) -> str:
             time.sleep(GEMINI_RETRY_BASE_SECONDS * (2 ** attempt))
 
     raise RuntimeError(
-        "Gemini is temporarily unavailable after "
-        f"{GEMINI_MAX_RETRIES} attempts. Please try again."
+        "O Gemini está indisponível depois de "
+        f"{GEMINI_MAX_RETRIES} tentativas. Tente de novo."
     ) from last_error
 
-
 def is_temporary_error(error: Exception) -> bool:
-    """Return whether the failure is worth retrying."""
-
     message = str(error)
     return any(marker in message for marker in TEMPORARY_ERROR_MARKERS)

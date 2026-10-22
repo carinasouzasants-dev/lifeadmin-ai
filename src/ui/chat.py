@@ -6,10 +6,7 @@ from src.ai.ai_service import answer_without_model, investigate
 from src.ai.gemini_client import generate_response
 from src.ui.markdown import render_markdown
 
-
 def render_overview() -> None:
-    """Render the main investigation conversation."""
-
     if st.session_state.messages:
         render_conversation()
     else:
@@ -17,30 +14,25 @@ def render_overview() -> None:
 
     handle_chat_input()
 
-
 def render_chat_welcome() -> None:
-    """Render the initial chat state."""
-
     st.html(
         """
         <div class="chat-welcome">
             <div class="chat-title">
-                What would you like to investigate?
+                O que você quer investigar?
             </div>
 
             <div class="chat-subtitle">
-                Ask LifeAdmin about your documents,
-                data, expenses, deadlines or anything
-                that needs your attention.
+                Pergunte ao LifeAdmin sobre seus documentos,
+                dados, contas, prazos ou qualquer coisa
+                que precise da sua atenção.
             </div>
         </div>
         """
     )
 
-
 def render_conversation() -> None:
-    """Render all messages inside the centered conversation column."""
-
+    # Um bloco só de HTML, para as mensagens ficarem na coluna do centro.
     pieces = ["<div class='conversation'>"]
 
     for message in st.session_state.messages:
@@ -52,10 +44,7 @@ def render_conversation() -> None:
     pieces.append("</div>")
     st.html("".join(pieces))
 
-
 def user_message_html(content: str) -> str:
-    """Render a user message as plain text."""
-
     safe_content = escape(str(content))
     return (
         '<div class="message-row message-row-user">'
@@ -63,22 +52,16 @@ def user_message_html(content: str) -> str:
         "</div>"
     )
 
-
 def assistant_message_html(content: str) -> str:
-    """Render an assistant message, including bold and lists."""
-
     return (
         '<div class="message-row message-row-assistant">'
         f'<div class="message-assistant">{render_markdown(str(content))}</div>'
         "</div>"
     )
 
-
 def handle_chat_input() -> None:
-    """Store the question and append the investigation answer."""
-
     prompt = st.chat_input(
-        "Ask LifeAdmin AI anything...",
+        "Pergunte qualquer coisa ao LifeAdmin...",
         key="lifeadmin_chat_input",
         width="stretch",
     )
@@ -100,10 +83,7 @@ def handle_chat_input() -> None:
     )
     st.rerun()
 
-
 def generate_assistant_response(question: str) -> str:
-    """Answer from the current sources, or explain why that is not possible."""
-
     documents = list(st.session_state.processed_documents)
     direct_answer = answer_without_model(documents)
 
@@ -111,12 +91,11 @@ def generate_assistant_response(question: str) -> str:
         return direct_answer
 
     try:
-        with st.spinner("Investigating your sources..."):
+        with st.spinner("Investigando suas fontes..."):
             return investigate(question, documents, generate_response)
     except Exception as error:
         return (
-            "I couldn't complete the investigation "
-            "because an error occurred while "
-            "connecting to the AI model.\n\n"
-            f"Error: `{error}`"
+            "Não consegui concluir a investigação "
+            "porque houve um erro ao conectar com o modelo.\n\n"
+            f"Erro: `{error}`"
         )

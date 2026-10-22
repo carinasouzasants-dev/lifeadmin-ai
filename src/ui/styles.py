@@ -1,15 +1,12 @@
 import streamlit as st
 
-
 def inject_styles() -> None:
-    """Inject the application stylesheet."""
-
     st.html(
         """
         <style>
 
         /* ====================================================
-           GLOBAL
+           GERAL
            ==================================================== */
 
         .stApp {
@@ -31,9 +28,8 @@ def inject_styles() -> None:
             padding-bottom: 7rem;
         }
 
-
         /* ====================================================
-           SIDEBAR
+           BARRA LATERAL
            ==================================================== */
 
         [data-testid="stSidebar"] {
@@ -72,9 +68,8 @@ def inject_styles() -> None:
             font-weight: 700;
         }
 
-
         /* ====================================================
-           BUTTONS
+           BOTOES
            ==================================================== */
 
         .stButton > button {
@@ -92,9 +87,8 @@ def inject_styles() -> None:
             border-color: #9b5fc4;
         }
 
-
         /* ====================================================
-           SOURCES
+           FONTES
            ==================================================== */
 
         .sources-heading {
@@ -166,9 +160,8 @@ def inject_styles() -> None:
             line-height: 1.4;
         }
 
-
         /* ====================================================
-           FILE UPLOADER
+           ENVIO DE ARQUIVO
            ==================================================== */
 
         [data-testid="stFileUploader"] {
@@ -183,7 +176,6 @@ def inject_styles() -> None:
             border: 1px dashed #373340;
             border-radius: 8px;
         }
-
 
         /* ====================================================
            CHAT
@@ -292,9 +284,8 @@ def inject_styles() -> None:
             font-size: 0.86em;
         }
 
-
         /* ====================================================
-           CHAT INPUT
+           CAMPO DO CHAT
            ==================================================== */
 
         [data-testid="stChatInput"] {
@@ -320,9 +311,8 @@ def inject_styles() -> None:
             color: #85818e !important;
         }
 
-
         /* ====================================================
-           WORKSPACE PAGES
+           PAGINAS
            ==================================================== */
 
         .workspace-page {
@@ -357,9 +347,8 @@ def inject_styles() -> None:
             text-align: center;
         }
 
-
         /* ====================================================
-           DOCUMENTS
+           DOCUMENTOS
            ==================================================== */
 
         .document-summary {
@@ -394,9 +383,8 @@ def inject_styles() -> None:
             overflow-x: auto;
         }
 
-
         /* ====================================================
-           DATA
+           DADOS
            ==================================================== */
 
         .data-card {
@@ -418,7 +406,6 @@ def inject_styles() -> None:
             color: #77727f;
             font-size: 0.72rem;
         }
-
 
         /* ====================================================
            STATUS

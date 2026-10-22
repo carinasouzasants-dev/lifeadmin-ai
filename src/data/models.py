@@ -1,10 +1,7 @@
 from dataclasses import dataclass
 
-
 @dataclass(frozen=True)
 class NumericSummary:
-    """Figures calculated over one numeric column."""
-
     column: str
     count: int
     total: float
@@ -12,19 +9,13 @@ class NumericSummary:
     minimum: float
     maximum: float
 
-
 @dataclass(frozen=True)
 class CategoryTotal:
-    """Sum of a numeric column for one category."""
-
     category: str
     total: float
 
-
 @dataclass(frozen=True)
 class DatasetSummary:
-    """What Python can state about a table without using a model."""
-
     row_count: int
     column_names: tuple[str, ...]
     numeric: tuple[NumericSummary, ...]

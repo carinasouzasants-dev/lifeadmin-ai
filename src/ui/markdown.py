@@ -6,14 +6,8 @@ CODE_PATTERN = re.compile(r"`([^`]+)`")
 LIST_PATTERN = re.compile(r"^(?:[-•]|\d+[.)])\s+(.*)$")
 BOLD_LABEL_PATTERN = re.compile(r"^\*\*.+?\*\*")
 
-
 def render_markdown(text: str) -> str:
-    """Turn a small, safe slice of Markdown into HTML.
-
-    Supports bold, inline code, paragraphs and lists. The text is escaped
-    before any tag is added, so a source cannot inject HTML.
-    """
-
+    # Escapa o texto antes de criar a tag, para um arquivo não injetar HTML.
     normalized = text.replace("\r\n", "\n")
     normalized = re.sub(r"\*\*\s+\*\*", "**", normalized)
     lines = normalized.split("\n")
@@ -83,7 +77,6 @@ def render_markdown(text: str) -> str:
     flush_paragraph()
     return "".join(blocks)
 
-
 def _list_item(line: str) -> str | None:
     if line.startswith("**"):
         return None
@@ -94,7 +87,6 @@ def _list_item(line: str) -> str | None:
         return None
 
     return match.group(1).strip()
-
 
 def _inline(text: str) -> str:
     pieces: list[str] = []
@@ -107,7 +99,6 @@ def _inline(text: str) -> str:
 
     pieces.append(_bold(text[cursor:]))
     return "".join(pieces)
-
 
 def _bold(text: str) -> str:
     pieces: list[str] = []

@@ -23,10 +23,8 @@ DEADLINE_HINTS = (
     "pagar",
 )
 
-
 def propose_tasks(documents: list[dict]) -> list[dict[str, str]]:
-    """Find deadline language in sources and return unconfirmed suggestions."""
-
+    # A data só conta se o texto perto dela falar de prazo.
     suggestions: list[dict[str, str]] = []
 
     for document in documents:
@@ -41,13 +39,11 @@ def propose_tasks(documents: list[dict]) -> list[dict[str, str]]:
 
     return suggestions
 
-
 def sync_tasks(
     documents: list[dict],
     existing: list[dict],
 ) -> list[dict]:
-    """Add new suggestions without resurrecting a dismissed or confirmed task."""
-
+    # Se a pessoa já dispensou a sugestão, ela não volta.
     known = {task["id"]: task for task in existing}
     ordered = list(existing)
 
@@ -60,13 +56,11 @@ def sync_tasks(
 
     return ordered
 
-
 def set_task_status(
     tasks: list[dict],
     task_id: str,
     status: str,
 ) -> list[dict]:
-    """Return a new task list with one status changed."""
 
     if status not in TASK_STATUSES:
         raise ValueError(f"Unknown task status: {status}")
@@ -81,14 +75,11 @@ def set_task_status(
 
     return updated
 
-
 def pending_tasks(tasks: list[dict]) -> list[dict]:
     return [task for task in tasks if task.get("status") == PROPOSED]
 
-
 def confirmed_tasks(tasks: list[dict]) -> list[dict]:
     return [task for task in tasks if task.get("status") == CONFIRMED]
-
 
 def _from_text(source_name: str, text: str) -> list[dict[str, str]]:
     lines = text.splitlines()
@@ -118,7 +109,6 @@ def _from_text(source_name: str, text: str) -> list[dict[str, str]]:
             )
 
     return found
-
 
 def _from_dataframe(source_name: str, frame: pd.DataFrame) -> list[dict[str, str]]:
     deadline_columns = [
@@ -163,7 +153,6 @@ def _from_dataframe(source_name: str, frame: pd.DataFrame) -> list[dict[str, str
 
     return found
 
-
 def _task(
     source_name: str,
     title: str,
@@ -180,11 +169,9 @@ def _task(
     )
     return task.as_record()
 
-
 def _task_id(source_name: str, due_date: str, title: str) -> str:
     payload = f"{source_name}|{due_date}|{title.strip().casefold()}"
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:16]
-
 
 def _row_label(row: pd.Series, deadline_column: object) -> str:
     for column, value in row.items():
@@ -201,7 +188,6 @@ def _row_label(row: pd.Series, deadline_column: object) -> str:
 
     return ""
 
-
 def _dates_in(text: str) -> list[str]:
     found: list[str] = []
 
@@ -212,7 +198,6 @@ def _dates_in(text: str) -> list[str]:
             found.append(normalized)
 
     return found
-
 
 def _normalize_date(value: object) -> str | None:
     if value is None:
@@ -247,8 +232,8 @@ def _normalize_date(value: object) -> str | None:
 
     return _parse_date_token(match.group(1))
 
-
 def _parse_date_token(token: str) -> str | None:
+    # Dia, mês e ano. 25/10/2026 é 25 de outubro.
     for pattern in ("%d/%m/%Y", "%Y-%m-%d", "%d-%m-%Y"):
         try:
             return datetime.strptime(token, pattern).strftime("%d/%m/%Y")
@@ -256,7 +241,6 @@ def _parse_date_token(token: str) -> str | None:
             continue
 
     return None
-
 
 def _has_deadline_signal(text: str) -> bool:
     folded = _fold(text)
@@ -268,7 +252,6 @@ def _has_deadline_signal(text: str) -> bool:
 
     return False
 
-
 def _fold(text: str) -> str:
     normalized = unicodedata.normalize("NFKD", text.casefold())
     return "".join(
@@ -276,7 +259,6 @@ def _fold(text: str) -> str:
         for character in normalized
         if not unicodedata.combining(character)
     )
-
 
 def _cell_text(value: object) -> str:
     if isinstance(value, bool) or not isinstance(value, float):
@@ -288,7 +270,6 @@ def _cell_text(value: object) -> str:
         return str(int(rounded))
 
     return f"{rounded:.2f}"
-
 
 def _shorten(text: str, limit: int = 240) -> str:
     compact = " ".join(text.split())
