@@ -2,31 +2,31 @@
 
 <p align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:120B1F,45:6B3FA0,100:9B5FC4&height=230&section=header&text=LifeAdmin%20AI&fontSize=48&fontColor=FFFFFF&animation=fadeIn&fontAlignY=35&desc=Organize%20%7C%20Investigate%20%7C%20Understand&descAlignY=58&descSize=18" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:120B1F,45:6B3FA0,100:9B5FC4&height=230&section=header&text=LifeAdmin%20AI&fontSize=48&fontColor=FFFFFF&animation=fadeIn&fontAlignY=35&desc=Organizar%20%7C%20Investigar%20%7C%20Entender&descAlignY=58&descSize=18" width="100%" />
 
 </p>
 
 <p align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=19&duration=2800&pause=700&color=C88AE8&center=true&vCenter=true&width=900&lines=AI-powered+personal+information+workspace;Documents+%7C+Data+%7C+AI+Investigation;From+scattered+information+to+useful+context;Built+with+Python+%7C+Streamlit+%7C+Google+Gemini" alt="Typing animation" />
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=19&duration=2800&pause=700&color=C88AE8&center=true&vCenter=true&width=920&lines=Documentos%2C+planilhas+e+prazos+no+mesmo+lugar;A+resposta+usa+o+que+est%C3%A1+no+arquivo;Totais+calculados+em+Python;Tarefa+s%C3%B3+depois+da+confirma%C3%A7%C3%A3o" alt="LifeAdmin AI" />
 
 </p>
 
 <p align="center">
 
-<img src="https://img.shields.io/badge/Python-3.x-9B5FC4?style=for-the-badge&logo=python&logoColor=white" />
+<img src="https://img.shields.io/badge/Python-3.11+-9B5FC4?style=for-the-badge&logo=python&logoColor=white" />
 <img src="https://img.shields.io/badge/Streamlit-App-9B5FC4?style=for-the-badge&logo=streamlit&logoColor=white" />
 <img src="https://img.shields.io/badge/Google%20Gemini-GenAI-9B5FC4?style=for-the-badge&logo=google&logoColor=white" />
-<img src="https://img.shields.io/badge/Pytest-Tests-9B5FC4?style=for-the-badge&logo=pytest&logoColor=white" />
-<img src="https://img.shields.io/badge/Status-Active-9B5FC4?style=for-the-badge" />
+<img src="https://img.shields.io/badge/Pytest-32%20testes-9B5FC4?style=for-the-badge&logo=pytest&logoColor=white" />
+<img src="https://img.shields.io/badge/Idioma-Portugu%C3%AAs-9B5FC4?style=for-the-badge" />
 
 </p>
 
 <p align="center">
 
-<a href="https://github.com/carin asouzasants-dev/lifeadmin-ai">
+<a href="https://github.com/carinasouzasants-dev/lifeadmin-ai">
 
-<img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white" />
+<img src="https://img.shields.io/badge/GitHub-Reposit%C3%B3rio-181717?style=for-the-badge&logo=github&logoColor=white" />
 
 </a>
 
@@ -34,200 +34,182 @@
 
 ---
 
-## 🔎 Overview
+## 🔎 Visão geral
 
-**LifeAdmin AI** is an AI-powered personal information workspace designed to help users **organize, investigate and understand information from their own documents and data**.
+**LifeAdmin AI** é um assistente em Python e Streamlit para investigar documentos e planilhas. A pessoa envia a fonte e pergunta o que precisa saber. A resposta usa o que está nos arquivos. Quando a informação não está lá, o assistente diz isso.
 
-The project combines a conversational interface, document processing and Generative AI to transform scattered information into useful context.
+O projeto separa três trabalhos que costumam se misturar:
 
-Instead of treating an LLM as only a chatbot, LifeAdmin AI explores a more practical workflow:
+```text
+Achar a informação
+        ↓
+Calcular o que a planilha já permite calcular
+        ↓
+Transformar um prazo em tarefa, só depois da confirmação
+```
 
-> **Your information becomes the context for your AI assistant.**
+Um prazo lido no documento é uma evidência. Uma tarefa só existe depois que a pessoa confirma.
 
-The application is being developed with a focus on:
-
-- Software Engineering
-- Clean Code
-- Modular Architecture
-- Generative AI
-- Document Processing
-- Data Processing
-- Automated Testing
-- Information Retrieval
+A tela está em português: Visão geral, Documentos, Dados e Tarefas. O visual é escuro, com a sidebar à esquerda e o chat no centro.
 
 ---
 
-# 🎯 Project Goals
+## 🎯 O que o projeto faz
 
-LifeAdmin AI aims to provide a workspace where users can:
+- Lê TXT, PDF, CSV e XLSX, com limite de 10 MB.
+- Avisa quando um PDF não tem texto. Página escaneada não passa por OCR.
+- Recorta o texto e escolhe os trechos ligados à pergunta antes de chamar o Gemini.
+- A comparação é por termos e por radical: “vence” encontra “vencimento”.
+- Calcula soma, média, mínimo, máximo e ranking em pandas, sobre a tabela inteira.
+- Sugere prazos encontrados nas fontes. A sugestão fica pendente até a confirmação.
+- Cobre essas regras com testes que não chamam a API.
 
-- 📄 Upload documents
-- 📊 Work with structured data
-- 🔎 Investigate information through natural language
-- 🤖 Ask an AI assistant questions about their sources
-- 🧠 Transform raw information into useful context
-- 🗂️ Organize different information workflows
-- 🧪 Use maintainable and testable software engineering practices
-
-The central idea is:
-
-> **Make personal information easier to understand and act on.**
+O modelo só é chamado quando já existe um arquivo com texto legível. Sem fonte, a tela responde com uma frase fixa e não gasta uma chamada.
 
 ---
 
-# ⚡ Core Features
+# 🧭 As quatro áreas
 
-## 💬 AI Investigation
+| Área | O que a pessoa vê |
+|---|---|
+| Visão geral | Chat. A pergunta e a resposta ficam no centro. Negrito e lista do Markdown aparecem formatados. |
+| Documentos | Nome, tipo e um aviso quando o arquivo precisa de atenção. Dá para abrir o conteúdo. |
+| Dados | Planilhas com soma, média, mínimo, máximo e as maiores categorias. A tabela inteira aparece embaixo. |
+| Tarefas | Prazos sugeridos, com evidência. Os botões são Confirmar e Dispensar. |
 
-LifeAdmin AI provides a conversational interface where users can ask questions about the information available to the application.
-
-The assistant uses the available source context to generate responses instead of treating every conversation as an isolated question.
+O estado fica na sessão do Streamlit. Fechar a aba apaga os arquivos enviados. Não há banco de dados.
 
 ---
 
-## 📄 Document Processing
+# ⚡ Como uma pergunta é respondida
 
-The application supports multiple document formats.
+```text
+Pergunta
+   │
+   ▼
+Tem arquivo com texto?
+   │
+   ├── não → resposta fixa, sem chamar o Gemini
+   │
+   └── sim
+        │
+        ▼
+   Perfil da planilha, se houver CSV ou XLSX
+   calculado em Python sobre todas as linhas
+        │
+        ▼
+   Trechos do texto ligados à pergunta
+   no máximo 4
+        │
+        ▼
+   Prompt com as regras e as fontes
+        │
+        ▼
+   Google Gemini
+        │
+        ▼
+   Resposta em Markdown
+```
 
-| Format | Purpose |
+As regras pedem para usar as fontes, não inventar linha de tabela, citar cada arquivo uma vez e responder no idioma da pergunta.
+
+Se o Gemini estiver ocupado, o cliente tenta de novo até 3 vezes, só nos erros temporários (503 e 429). Chave ausente falha na hora.
+
+---
+
+# 📄 Leitura dos arquivos
+
+A extensão escolhe o leitor. Quem chama não precisa saber qual é.
+
+```text
+Arquivo enviado
+      │
+      ▼
+src/documents/router.py
+      │
+      ├── .txt   → text_reader.py        texto, UTF-8 e depois Latin-1
+      ├── .pdf   → pdf_reader.py         texto do pypdf
+      ├── .csv   → spreadsheet_reader.py vírgula ou ponto e vírgula
+      └── .xlsx  → spreadsheet_reader.py openpyxl
+```
+
+| Formato | O que vira |
 |:---:|---|
-| `.txt` | Plain-text documents |
-| `.pdf` | PDF documents |
-| `.csv` | Structured datasets |
-| `.xlsx` | Excel spreadsheets |
+| `.txt` | Texto |
+| `.pdf` | Texto. PDF sem texto gera aviso de OCR |
+| `.csv` | Tabela do pandas. `342,80` vira número |
+| `.xlsx` | Tabela do pandas |
 
-A document router identifies the file type and sends it to the appropriate reader.
-
-```text
-                    Uploaded File
-                         │
-                         ▼
-                 Document Router
-                         │
-             ┌───────────┼───────────┐
-             │           │           │
-             ▼           ▼           ▼
-            TXT         PDF        Data
-             │           │        ┌──┴──┐
-             │           │        ▼     ▼
-             │           │       CSV   XLSX
-             │           │        │     │
-             └───────────┴────────┴─────┘
-                         │
-                         ▼
-                  Processed Content
-```
+`src/documents/service.py` aplica o limite de 10 MB e grava o aviso no documento. Arquivo grande é recusado antes da leitura.
 
 ---
 
-# 🧭 How It Works
+# 🔎 Busca nos trechos
 
-The application follows a layered workflow:
+O texto é cortado em pedaços de 900 caracteres, com 150 de sobreposição, para um prazo não sumir no corte.
 
-```text
-                       USER
-                         │
-                         ▼
-                ┌─────────────────┐
-                │   Streamlit UI  │
-                └────────┬────────┘
-                         │
-              ┌──────────┴──────────┐
-              │                     │
-              ▼                     ▼
-       ┌──────────────┐      ┌──────────────┐
-       │  Documents   │      │     Data     │
-       │ TXT / PDF    │      │ CSV / XLSX   │
-       └──────┬───────┘      └──────┬───────┘
-              │                     │
-              └──────────┬──────────┘
-                         │
-                         ▼
-               ┌────────────────────┐
-               │  Context Building  │
-               └──────────┬─────────┘
-                          │
-                          ▼
-               ┌────────────────────┐
-               │ Prompt Construction│
-               └──────────┬─────────┘
-                          │
-                          ▼
-               ┌────────────────────┐
-               │   Google Gemini    │
-               └──────────┬─────────┘
-                          │
-                          ▼
-               ┌────────────────────┐
-               │ AI Investigation   │
-               │     Response       │
-               └────────────────────┘
-```
+A pergunta e os trechos viram termos. Palavras muito comuns, em português e em inglês, saem da conta. Dois termos contam como o mesmo quando compartilham os 4 primeiros caracteres. Por isso “vence” alcança “vencimento”.
+
+Entram no prompt os 4 trechos mais ligados à pergunta. Se nenhum termo bater, os primeiros trechos ainda vão, para o modelo não ficar sem contexto.
+
+Isso é busca por termos. Embeddings e banco vetorial ficam para uma versão seguinte. A troca cabe em `src/ai/retrieval.py`, sem reescrever a tela.
 
 ---
 
-# 🧬 Investigation Pipeline
+# 📊 Números da planilha
+
+O perfil da tabela é calculado em `src/data/service.py` e entra no prompt mesmo quando a pergunta é longa.
 
 ```text
-User Question
+Planilha inteira
       │
-      ▼
-Available Sources
-      │
-      ▼
-Document / Data Processing
-      │
-      ▼
-Relevant Context
-      │
-      ▼
-Prompt Construction
-      │
-      ▼
-Google Gemini
-      │
-      ▼
-Generated Response
-      │
-      ▼
-User
+      ├── ignora coluna de id, código ou índice
+      ├── soma, média, mínimo e máximo das colunas numéricas
+      └── até 5 categorias, a maior primeiro
 ```
 
-The goal is to keep the generated response grounded in the information available to the system.
+O trecho de tabela enviado junto é limitado às primeiras 40 linhas. O prompt deixa isso claro: os números do perfil usam todas as linhas. O modelo não deve completar linhas que não foram mostradas.
+
+Na tela de Dados, os mesmos números aparecem como Soma, Média, Mínimo e Máximo.
+
+O exemplo `data/gastos.csv` tem três linhas:
+
+| categoria | valor | vencimento |
+|---|---:|---|
+| energia | 342,80 | 25/10/2026 |
+| internet | 99,90 | 10/11/2026 |
+| agua | 87,40 | 05/11/2026 |
+
+A soma de `valor` é 530,10. Esse número vem do pandas.
 
 ---
 
-# 🧠 AI Architecture
+# ✓ Prazos e confirmação
 
-The AI layer is separated from the Streamlit interface so that AI logic can evolve independently.
-
-The architecture is designed around responsibilities such as:
+Uma data vira sugestão quando o texto perto dela fala de prazo. Os sinais são trechos como `venc`, `prazo`, `validade`, `expir`, `pagament` e `pagar`. A data é lida no formato dia/mês/ano.
 
 ```text
-AI Layer
-│
-├── Configuration
-│
-├── Gemini Client
-│
-├── AI Service
-│
-├── Prompt Builder
-│
-├── Chunking
-│
-├── Retrieval
-│
-└── Response Generation
+Documento ou planilha
+        │
+        ▼
+Data perto de um sinal de prazo
+        │
+        ▼
+Sugestão  ·  aguardando confirmação
+        │
+        ├── Confirmar  → tarefa confirmada
+        └── Dispensar  → não volta na próxima sincronização
 ```
 
-This prevents the entire AI implementation from becoming one large block inside `main.py`.
+Há no máximo 30 sugestões por arquivo. A origem continua marcada como inferida. A evidência, o trecho de onde a data saiu, abre no expansor da tarefa.
+
+`data/teste.txt` é uma conta de energia de R$ 342,80 com vencimento em 25/10/2026. Serve para ver a sugestão sem montar um arquivo novo.
 
 ---
 
-# 🏗️ Project Architecture
+# 🏗️ Arquitetura
 
-The project is organized into different layers so each part of the system has a clear responsibility.
+`app/main.py` só configura a página e compõe a interface. Cada regra mora no módulo da sua responsabilidade.
 
 ```text
 lifeadmin-ai/
@@ -236,201 +218,135 @@ lifeadmin-ai/
 │   └── main.py
 │
 ├── src/
+│   ├── config.py
 │   │
 │   ├── ai/
-│   │   ├── __init__.py
 │   │   ├── ai_service.py
 │   │   ├── chunking.py
+│   │   ├── gemini_client.py
 │   │   ├── prompt_builder.py
-│   │   ├── retrieval.py
-│   │   └── config.py
+│   │   └── retrieval.py
 │   │
 │   ├── data/
-│   │
-│   ├── documents/
-│   │   ├── __init__.py
-│   │   ├── readers/
-│   │   ├── document_router.py
-│   │   ├── reader.py
+│   │   ├── models.py
 │   │   └── service.py
 │   │
+│   ├── documents/
+│   │   ├── router.py
+│   │   ├── service.py
+│   │   └── readers/
+│   │       ├── text_reader.py
+│   │       ├── pdf_reader.py
+│   │       └── spreadsheet_reader.py
+│   │
 │   ├── tasks/
+│   │   ├── models.py
+│   │   └── service.py
 │   │
 │   └── ui/
+│       ├── sidebar.py
+│       ├── chat.py
+│       ├── documents_page.py
+│       ├── data_page.py
+│       ├── tasks_page.py
+│       ├── markdown.py
+│       ├── styles.py
+│       └── state.py
 │
 ├── tests/
-│   ├── unit/
-│   └── support.py
+│   ├── support.py
+│   └── unit/
 │
 ├── data/
+│   ├── gastos.csv
+│   └── teste.txt
+│
+├── docs/
+│   └── LifeAdmin_AI_O_que_foi_implementado.pdf
 │
 ├── .streamlit/
 │   └── config.toml
 │
 ├── .env.example
-├── .gitignore
 ├── pytest.ini
 ├── requirements.txt
 ├── requirements-dev.txt
 └── README.md
 ```
 
-### Main responsibilities
-
-| Layer | Responsibility |
+| Módulo | Responsabilidade |
 |---|---|
-| `app/` | Application entry point |
-| `src/ai/` | Artificial Intelligence logic |
-| `src/documents/` | Document processing |
-| `src/data/` | Data-related operations |
-| `src/tasks/` | Task-related functionality |
-| `src/ui/` | Interface components |
-| `tests/` | Automated testing |
-| `data/` | Local project data |
-| `.streamlit/` | Streamlit configuration |
+| `app/main.py` | Abre a página e chama a sidebar e a área ativa |
+| `src/config.py` | Modelo, tamanho do upload, tamanho do trecho e tentativas do Gemini |
+| `src/documents/router.py` | Escolhe o leitor pela extensão |
+| `src/documents/service.py` | Limite de tamanho e avisos, como PDF sem texto |
+| `src/ai/chunking.py` | Divide o texto com sobreposição |
+| `src/ai/retrieval.py` | Escolhe os trechos por termos e radical |
+| `src/ai/prompt_builder.py` | Monta o prompt com as regras e as evidências |
+| `src/ai/ai_service.py` | Decide o que vai para o modelo |
+| `src/ai/gemini_client.py` | Único lugar que fala com a API |
+| `src/data/service.py` | Resume a tabela com pandas |
+| `src/tasks/service.py` | Extrai prazos e guarda a decisão da pessoa |
+| `src/ui` | Desenha a tela e guarda o estado da sessão |
+
+O guia `docs/LifeAdmin_AI_O_que_foi_implementado.pdf` percorre essas mesmas partes com mais detalhe.
 
 ---
 
-# 📁 Document Architecture
+# 🧪 Testes
 
-Document processing is intentionally separated from the interface.
+Os testes ficam em `tests/unit/` e não chamam o Gemini. O modelo é substituído por uma função falsa quando a pergunta precisa de uma resposta.
 
 ```text
-src/documents/
+tests/unit/
 │
-├── readers/
-│   │
-│   ├── text_reader.py
-│   ├── pdf_reader.py
-│   └── spreadsheet_reader.py
-│
-├── document_router.py
-├── reader.py
-└── service.py
-```
-
-The router determines which reader should process a document.
-
-This makes it easier to introduce additional formats in the future without rewriting the entire application.
-
----
-
-# 🤖 AI Layer
-
-The AI layer is responsible for communication with the language model and preparation of the information sent to it.
-
-```text
-src/ai/
-│
-├── config.py
-├── ai_service.py
-├── chunking.py
-├── prompt_builder.py
-└── retrieval.py
-```
-
-### Configuration
-
-Centralizes AI-related configuration.
-
-### AI Service
-
-Handles communication with the selected AI model.
-
-### Chunking
-
-Splits large pieces of information into smaller units when necessary.
-
-### Prompt Builder
-
-Creates structured instructions for the AI.
-
-### Retrieval
-
-Identifies relevant information that should be used as context.
-
----
-
-# 🧼 Clean Code
-
-Clean Code is part of the project's architecture, not an afterthought.
-
-## Separation of Concerns
-
-The interface, document processing, AI logic, data operations and tests are separated into different areas.
-
-## Single Responsibility
-
-Functions and modules should have one clear responsibility.
-
-## Reusability
-
-Repeated logic should be centralized instead of duplicated.
-
-## Testability
-
-Core behavior should be testable independently from the interface.
-
-## Maintainability
-
-The project should remain understandable as new features are added.
-
-## Scalability
-
-The architecture should allow new document formats, AI capabilities and workflows to be added without rebuilding the entire application.
-
----
-
-# 🧪 Testing
-
-Testing is part of the engineering foundation of LifeAdmin AI.
-
-The test suite validates important parts of the document-processing layer.
-
-```text
-tests/
-│
-├── test_document_router.py
+├── test_text_reader.py
 ├── test_pdf_reader.py
 ├── test_spreadsheet_reader.py
-└── test_text_reader.py
+├── test_router.py
+├── test_document_service.py
+├── test_chunking.py
+├── test_retrieval.py
+├── test_data_service.py
+├── test_task_service.py
+├── test_ai_service.py
+├── test_gemini_client.py
+└── test_markdown.py
 ```
 
-Run the test suite with:
-
 ```bash
+pip install -r requirements-dev.txt
 pytest
 ```
 
-The objective is to make changes safer and prevent regressions as the project evolves.
+O que eles travam: leitura de cada formato, limite de 10 MB, radical “vence”/“vencimento”, soma 530,10 na planilha inteira, prazo que não volta depois de dispensado, e prompt que manda usar as fontes.
 
 ---
 
-# 🔐 Security
+# 🔐 Chave da API
 
-API credentials should never be stored directly in source code.
-
-The project uses environment variables:
+A chave fica só no `.env`, na raiz do projeto. Esse arquivo está no `.gitignore`.
 
 ```env
-GEMINI_API_KEY=your_api_key_here
+GEMINI_API_KEY=SUA_CHAVE_DO_GEMINI
+GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
-The real `.env` file remains local and is excluded through `.gitignore`.
+`GEMINI_MODEL` é opcional. Sem ele, o padrão é `gemini-3.5-flash-lite`.
 
 ```text
 .env
  │
- ├── Local development
- ├── Contains secrets
- └── NEVER commit to GitHub
+ ├── fica na sua máquina
+ ├── guarda a chave
+ └── não entra no GitHub
 ```
 
-This protects credentials from being accidentally exposed in the public repository.
+O exemplo versionado é o `.env.example`, sem chave real.
 
 ---
 
-# 🛠️ Technology Stack
+# 🛠️ Tecnologias
 
 <p align="center">
 
@@ -438,38 +354,37 @@ This protects credentials from being accidentally exposed in the public reposito
 <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white" />
 <img src="https://img.shields.io/badge/Google%20Gemini-4285F4?style=flat-square&logo=google&logoColor=white" />
 <img src="https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white" />
-<img src="https://img.shields.io/badge/PyPDF-Processing-9B5FC4?style=flat-square" />
+<img src="https://img.shields.io/badge/PyPDF-PDF-9B5FC4?style=flat-square" />
 <img src="https://img.shields.io/badge/OpenPyXL-Excel-9B5FC4?style=flat-square" />
-<img src="https://img.shields.io/badge/Pytest-Testing-9B5FC4?style=flat-square&logo=pytest&logoColor=white" />
-<img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" />
+<img src="https://img.shields.io/badge/Pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white" />
 
 </p>
 
-| Technology | Role |
+| Tecnologia | Papel |
 |---|---|
-| **Python** | Main programming language |
-| **Streamlit** | Application interface |
-| **Google Gemini** | Generative AI |
-| **Pandas** | Data processing |
-| **PyPDF** | PDF text extraction |
-| **OpenPyXL** | Excel processing |
-| **Pytest** | Automated testing |
-| **python-dotenv** | Environment configuration |
-| **Git** | Version control |
-| **GitHub** | Repository and collaboration |
+| **Python** | Linguagem do projeto |
+| **Streamlit** | Tela |
+| **Google Gemini** | Resposta a partir das fontes |
+| **pandas** | Soma, média e ranking da planilha |
+| **pypdf** | Texto de PDF |
+| **openpyxl** | Planilha Excel |
+| **python-dotenv** | Leitura do `.env` |
+| **pytest** | Testes, sem chamar a API |
+
+As versões estão em `requirements.txt`. Pytest e reportlab ficam em `requirements-dev.txt`.
 
 ---
 
-# 🚀 Getting Started
+# 🚀 Como executar
 
-## 1. Clone the repository
+## 1. Clonar o repositório
 
 ```bash
-git clone https://github.com/carin asouzasants-dev/lifeadmin-ai.git
+git clone https://github.com/carinasouzasants-dev/lifeadmin-ai.git
 cd lifeadmin-ai
 ```
 
-## 2. Create a virtual environment
+## 2. Criar o ambiente virtual
 
 ```bash
 python -m venv .venv
@@ -487,228 +402,89 @@ source .venv/bin/activate
 .venv\Scripts\activate
 ```
 
-## 3. Install dependencies
+## 3. Instalar as dependências
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## 4. Configure the environment
+Para rodar os testes:
 
-Create a `.env` file in the project root:
-
-```env
-GEMINI_API_KEY=your_api_key_here
+```bash
+pip install -r requirements-dev.txt
 ```
 
-## 5. Run the application
+## 4. Configurar a chave
+
+Crie um `.env` na raiz, a partir do `.env.example`:
+
+```env
+GEMINI_API_KEY=SUA_CHAVE_DO_GEMINI
+GEMINI_MODEL=gemini-3.5-flash-lite
+```
+
+## 5. Abrir a aplicação
 
 ```bash
 streamlit run app/main.py
 ```
 
----
-
-# 🗺️ Development Roadmap
-
-## ✅ Foundation
-
-- [x] Streamlit application
-- [x] Conversational interface
-- [x] Google Gemini integration
-- [x] Environment configuration
-- [x] TXT processing
-- [x] PDF processing
-- [x] CSV processing
-- [x] XLSX processing
-- [x] Document routing
-- [x] Modular architecture
-- [x] Automated tests
-- [x] Git version control
-- [x] GitHub repository
-
-## 🚧 In Development
-
-- [ ] Improved retrieval
-- [ ] Better document understanding
-- [ ] More advanced data analysis
-- [ ] Expanded task management
-- [ ] Improved source handling
-
-## 🔮 Future
-
-- [ ] Semantic embeddings
-- [ ] Vector database
-- [ ] Advanced semantic search
-- [ ] Persistent conversations
-- [ ] Source citations
-- [ ] Authentication
-- [ ] Production deployment
-- [ ] Observability
-- [ ] Performance optimization
+Envie `data/teste.txt` e `data/gastos.csv` pela sidebar. No chat, pergunte o valor e o vencimento. Em Dados, a soma de `valor` aparece como 530,10. Em Tarefas, confirme ou dispense o prazo.
 
 ---
 
-# 🔭 Vision
+# 🔐 Limitações
 
-LifeAdmin AI is being built around a larger idea:
+O escopo atual para nestes pontos:
 
-> **Personal information should be useful, searchable and understandable.**
-
-The long-term vision is to bring documents, data and everyday tasks into one intelligent workspace.
-
-```text
-                  ┌────────────────┐
-                  │   Documents    │
-                  └───────┬────────┘
-                          │
-                          ▼
-┌──────────────┐   ┌───────────────┐   ┌──────────────┐
-│     Data     │──▶│ LifeAdmin AI  │◀──│    Tasks     │
-└──────────────┘   └───────┬───────┘   └──────────────┘
-                           │
-                           ▼
-                  ┌────────────────┐
-                  │  Intelligent   │
-                  │   Assistance   │
-                  └────────────────┘
-```
+- A busca é por termos e radical. Ainda não há embeddings nem banco vetorial.
+- PDF escaneado, sem texto, não é lido. Não há OCR.
+- Os arquivos vivem na sessão. Não há persistência.
+- Não há login nem publicação.
+- A resposta cita o arquivo no texto. Não há um painel separado de citações.
+- Sugestão de prazo depende de uma data perto de palavras como vencimento, prazo ou pagamento.
 
 ---
 
-# 📚 Engineering Principles
+# 🗺️ Próximos passos
 
-LifeAdmin AI follows an iterative engineering workflow:
-
-```text
-Understand
-    ↓
-Design
-    ↓
-Implement
-    ↓
-Test
-    ↓
-Evaluate
-    ↓
-Refactor
-    ↓
-Improve
-```
-
-The objective is not simply to make an AI application work.
-
-The objective is to build an **AI application with solid Software Engineering foundations**.
+- [x] Tela em Streamlit, em português
+- [x] Leitura de TXT, PDF, CSV e XLSX
+- [x] Limite de upload e aviso de PDF sem texto
+- [x] Recorte do texto e busca por termos
+- [x] Perfil numérico em pandas
+- [x] Prazos com confirmação
+- [x] Testes sem chamar a API
+- [ ] Busca por embeddings
+- [ ] OCR para PDF escaneado
+- [ ] Persistência dos arquivos e das tarefas
+- [ ] Publicação da aplicação
 
 ---
 
-# 🌱 Project Evolution
-
-```text
-              AI Chat
-                 │
-                 ▼
-          Document Upload
-                 │
-                 ▼
-       Document Processing
-                 │
-                 ▼
-        Contextual Analysis
-                 │
-                 ▼
-        AI Investigation
-                 │
-                 ▼
-      Intelligent Workspace
-                 │
-                 ▼
-         Personal AI System
-```
-
-The project is designed to evolve incrementally while maintaining a clean and understandable codebase.
-
----
-
-# 💡 What This Project Demonstrates
-
-```text
-GENERATIVE AI
-│
-├── LLM Integration
-├── Prompt Engineering
-├── Contextual Generation
-├── Retrieval Concepts
-└── AI Application Design
-
-
-SOFTWARE ENGINEERING
-│
-├── Clean Code
-├── Modular Architecture
-├── Separation of Concerns
-├── Testing
-└── Version Control
-
-
-DATA & DOCUMENTS
-│
-├── Text Processing
-├── PDF Processing
-├── Spreadsheet Processing
-├── Structured Data
-└── Information Retrieval
-```
-
----
-
-# 🎓 Learning & Development
-
-This project is also a practical environment for developing skills in:
-
-- Python
-- Software Architecture
-- Generative AI
-- Prompt Engineering
-- LLM Applications
-- Data Processing
-- Document Processing
-- Testing
-- Git and GitHub
-- Clean Code
-- AI Engineering
-
----
-
-# 👩🏻‍💻 About the Author
+# 👩🏻‍💻 Sobre
 
 ## Carina de Souza Santana
 
-**Software Engineering Student · AI Engineering**
+Estudante de Engenharia de Software, com interesse em Inteligência Artificial e IA generativa.
 
-Interested in:
-
-```text
-Artificial Intelligence
-Generative AI
-AI Engineering
-Python
-Data
-Software Engineering
-Intelligent Systems
-```
-
-LifeAdmin AI is part of a practical journey toward building real-world AI systems with strong software engineering foundations.
+LifeAdmin AI é um assistente em que a fonte enviada pela pessoa é o contexto da resposta, os números da planilha são calculados em Python e um prazo só vira tarefa depois da confirmação.
 
 ---
 
-# 🔗 Connect
+# 🔗 Contato
 
 <p align="center">
 
-<a href="https://github.com/carin asouzasants-dev">
+<a href="https://github.com/carinasouzasants-dev">
 
 <img src="https://img.shields.io/badge/GitHub-Carina%20Souza-181717?style=for-the-badge&logo=github&logoColor=white" />
+
+</a>
+
+<a href="https://www.linkedin.com/in/carina-souza-dev">
+
+<img src="https://img.shields.io/badge/LinkedIn-Carina%20Souza-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" />
 
 </a>
 
@@ -724,8 +500,8 @@ LifeAdmin AI is part of a practical journey toward building real-world AI system
 
 <p align="center">
 
-### ✦ Organize. Investigate. Understand.
+### ✦ Organizar. Investigar. Entender.
 
-**Built with Python · Streamlit · Google Gemini**
+**Python · Streamlit · Google Gemini**
 
 </p>
