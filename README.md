@@ -15,9 +15,10 @@
 <p align="center">
 
 <img src="https://img.shields.io/badge/Python-3.11+-9B5FC4?style=for-the-badge&logo=python&logoColor=white" />
-<img src="https://img.shields.io/badge/Streamlit-App-9B5FC4?style=for-the-badge&logo=streamlit&logoColor=white" />
+<img src="https://img.shields.io/badge/FastAPI-API-9B5FC4?style=for-the-badge&logo=fastapi&logoColor=white" />
+<img src="https://img.shields.io/badge/React-TypeScript-9B5FC4?style=for-the-badge&logo=react&logoColor=white" />
 <img src="https://img.shields.io/badge/Google%20Gemini-GenAI-9B5FC4?style=for-the-badge&logo=google&logoColor=white" />
-<img src="https://img.shields.io/badge/Pytest-45%20testes-9B5FC4?style=for-the-badge&logo=pytest&logoColor=white" />
+<img src="https://img.shields.io/badge/Testes-54%20pytest%20%2B%2011%20vitest-9B5FC4?style=for-the-badge&logo=pytest&logoColor=white" />
 <img src="https://img.shields.io/badge/Busca-acerto%404%20100%25-9B5FC4?style=for-the-badge" />
 <img src="https://img.shields.io/badge/Idioma-Portugu%C3%AAs-9B5FC4?style=for-the-badge" />
 
@@ -43,7 +44,7 @@
 
 ## 🔎 Visão geral
 
-**LifeAdmin AI** é um assistente em Python e Streamlit para investigar documentos e planilhas. A pessoa envia a fonte e pergunta o que precisa saber. A resposta usa o que está nos arquivos. Quando a informação não está lá, o assistente diz isso.
+**LifeAdmin AI** é um assistente para investigar documentos e planilhas. O motor é Python, exposto por uma API em FastAPI. A tela é React com TypeScript. A pessoa envia a fonte e pergunta o que precisa saber. A resposta usa o que está nos arquivos. Quando a informação não está lá, o assistente diz isso.
 
 O projeto separa três trabalhos que costumam se misturar:
 
@@ -57,10 +58,10 @@ Transformar um prazo em tarefa, só depois da confirmação
 
 Um prazo lido no documento é uma evidência. Uma tarefa só existe depois que a pessoa confirma.
 
-A tela está em português: Visão geral, Documentos, Dados e Tarefas. O visual é escuro, com a sidebar à esquerda e o chat no centro.
+A tela está em português: Perguntar, Documentos, Dados e Prazos. O visual é escuro e lilás, com as fontes à esquerda e a conversa no centro. Na resposta, cada citação vira um botão que abre o trecho original, com as palavras da pergunta marcadas como marca-texto.
 
 <p align="center">
-<img src="docs/images/visao-geral.png" width="90%" alt="Visão geral do LifeAdmin AI com três fontes enviadas" />
+<img src="docs/images/perguntar.png" width="90%" alt="Área Perguntar com quatro fontes enviadas" />
 </p>
 
 ---
@@ -75,8 +76,8 @@ A tela está em português: Visão geral, Documentos, Dados e Tarefas. O visual 
 - O texto dos arquivos vai isolado no prompt. Um documento não consegue dar ordens ao modelo.
 - Calcula soma, média, mínimo, máximo e ranking em pandas, sobre a tabela inteira.
 - Sugere prazos encontrados nas fontes. A sugestão fica pendente até a confirmação.
-- Tem uma avaliação da busca com 46 perguntas e cobre as regras com 45 testes que não chamam a API.
-- O GitHub Actions roda os testes e a avaliação a cada push.
+- Tem uma avaliação da busca com 46 perguntas, 54 testes em pytest e 11 em vitest. Nenhum chama a API do Gemini.
+- O GitHub Actions roda os testes da API, os testes da interface, o build e a avaliação a cada push.
 
 O modelo só é chamado quando já existe um arquivo com texto legível. Sem fonte, a tela responde com uma frase fixa e não gasta uma chamada.
 
@@ -86,14 +87,14 @@ O modelo só é chamado quando já existe um arquivo com texto legível. Sem fon
 
 | Área | O que a pessoa vê |
 |---|---|
-| Visão geral | Chat. A pergunta e a resposta ficam no centro. Negrito e lista do Markdown aparecem formatados. |
-| Documentos | Nome, tipo e um aviso quando o arquivo precisa de atenção. Dá para abrir o conteúdo. |
-| Dados | Planilhas com soma, média, mínimo, máximo e as maiores categorias. A tabela inteira aparece embaixo. |
-| Tarefas | Prazos sugeridos, com evidência. Os botões são Confirmar e Dispensar. |
+| Perguntar | Conversa. A resposta vem em Markdown, cada citação abre o trecho original num painel lateral e embaixo ficam os trechos enviados ao modelo. |
+| Documentos | Nome, tipo, caracteres lidos e um aviso quando o arquivo precisa de atenção. Dá para abrir o conteúdo e remover. |
+| Dados | Soma em destaque, média, menor e maior, barras por categoria e a tabela. |
+| Prazos | Linha do tempo por data, com Confirmar, Dispensar e Desfazer. Cada prazo mostra onde a data aparece. |
 
-O estado fica na sessão do Streamlit. Fechar a aba apaga os arquivos enviados. Não há banco de dados.
+Os arquivos ficam na memória da API, numa sessão por aba do navegador. Fechar a aba ou reiniciar a API apaga tudo. Não há banco de dados.
 
-As telas abaixo são do app rodando, com `data/teste.txt`, `data/gastos.csv` e `eval/corpus/contrato_aluguel.txt` enviados pela sidebar.
+As telas abaixo são do app rodando, com `data/teste.txt`, `data/gastos.csv`, `eval/corpus/contrato_aluguel.txt` e `eval/corpus/conta_agua.txt` enviados. A chave do Gemini não estava configurada, por isso o aviso amarelo. Não há print de resposta do modelo aqui: preferi não inventar uma.
 
 <p align="center">
 <img src="docs/images/documentos.png" width="90%" alt="Área Documentos" />
@@ -104,7 +105,11 @@ As telas abaixo são do app rodando, com `data/teste.txt`, `data/gastos.csv` e `
 </p>
 
 <p align="center">
-<img src="docs/images/tarefas.png" width="90%" alt="Área Tarefas com prazos sugeridos e botões Confirmar e Dispensar" />
+<img src="docs/images/prazos.png" width="90%" alt="Área Prazos com linha do tempo e botões Confirmar e Dispensar" />
+</p>
+
+<p align="center">
+<img src="docs/images/celular.png" width="35%" alt="Tela no celular" />
 </p>
 
 ---
@@ -138,7 +143,7 @@ Tem arquivo com texto?
         │
         ▼
    Resposta em Markdown, com citação por trecho
-   e a lista "Trechos usados" embaixo
+   e os trechos enviados ao modelo embaixo
 ```
 
 As regras pedem para usar as fontes, não inventar linha de tabela, citar o trecho de onde veio cada informação, tratar o texto dos arquivos como dado e responder no idioma da pergunta.
@@ -298,7 +303,7 @@ Sugestão  ·  aguardando confirmação
         └── Dispensar  → não volta na próxima sincronização
 ```
 
-Há no máximo 30 sugestões por arquivo. A origem continua marcada como inferida. A evidência, o trecho de onde a data saiu, abre no expansor da tarefa.
+Há no máximo 30 sugestões por arquivo. A origem continua marcada como inferida. A evidência, o trecho de onde a data saiu, abre em “Onde a data aparece”.
 
 `data/teste.txt` é uma conta de energia de R$ 342,80 com vencimento em 25/10/2026. Serve para ver a sugestão sem montar um arquivo novo.
 
@@ -306,13 +311,36 @@ Há no máximo 30 sugestões por arquivo. A origem continua marcada como inferid
 
 # 🏗️ Arquitetura
 
-`app/main.py` só configura a página e compõe a interface. Cada regra mora no módulo da sua responsabilidade.
+São três camadas. `src/` guarda as regras em Python e não sabe nada de tela. `api/` expõe essas regras em HTTP. `web/` é a interface em React, que só conversa com a API.
+
+```text
+Navegador (React)
+      │  fetch /api/...  +  X-Session-Id
+      ▼
+FastAPI (api/main.py)
+      │
+      ▼
+src/  leitura, busca, prompt, pandas, prazos
+      │
+      ▼
+Google Gemini
+```
 
 ```text
 lifeadmin-ai/
 │
-├── app/
-│   └── main.py
+├── api/
+│   ├── main.py                   rotas e entrega do build da interface
+│   ├── schemas.py                formato das respostas
+│   └── store.py                  sessões em memória, com limite e expiração
+│
+├── web/
+│   ├── src/
+│   │   ├── App.tsx
+│   │   ├── components/           Sidebar, ChatView, SourcePanel, DocumentsView, DataView, TasksView
+│   │   └── lib/                  api.ts, text.ts (marca-texto e citações)
+│   ├── package.json
+│   └── vite.config.ts
 │
 ├── src/
 │   ├── config.py
@@ -336,23 +364,14 @@ lifeadmin-ai/
 │   │       ├── pdf_reader.py
 │   │       └── spreadsheet_reader.py
 │   │
-│   ├── tasks/
-│   │   ├── models.py
-│   │   └── service.py
-│   │
-│   └── ui/
-│       ├── sidebar.py
-│       ├── chat.py
-│       ├── documents_page.py
-│       ├── data_page.py
-│       ├── tasks_page.py
-│       ├── markdown.py
-│       ├── styles.py
-│       └── state.py
+│   └── tasks/
+│       ├── models.py
+│       └── service.py
 │
 ├── tests/
 │   ├── support.py
-│   └── unit/
+│   ├── unit/
+│   └── integration/              rotas da API
 │
 ├── eval/
 │   ├── corpus/                   9 documentos fictícios
@@ -372,9 +391,6 @@ lifeadmin-ai/
 │   ├── images/                   telas do app
 │   └── LifeAdmin_AI_O_que_foi_implementado.pdf
 │
-├── .streamlit/
-│   └── config.toml
-│
 ├── .env.example
 ├── pytest.ini
 ├── requirements.txt
@@ -384,7 +400,8 @@ lifeadmin-ai/
 
 | Módulo | Responsabilidade |
 |---|---|
-| `app/main.py` | Abre a página e chama a sidebar e a área ativa |
+| `api/main.py` | Rotas: documentos, dados, prazos e pergunta. Em produção também entrega a interface |
+| `api/store.py` | Uma sessão por aba, até 20 arquivos, expira em 6 horas |
 | `src/config.py` | Modelo, tamanho do upload, tamanho do trecho e tentativas do Gemini |
 | `src/documents/router.py` | Escolhe o leitor pela extensão |
 | `src/documents/service.py` | Limite de tamanho e avisos, como PDF sem texto |
@@ -395,16 +412,16 @@ lifeadmin-ai/
 | `src/ai/gemini_client.py` | Único lugar que fala com a API |
 | `src/data/service.py` | Resume a tabela com pandas |
 | `src/tasks/service.py` | Extrai prazos e guarda a decisão da pessoa |
-| `src/ui` | Desenha a tela, mostra os trechos usados e guarda o estado da sessão |
+| `web/` | Interface em React. Liga cada citação ao trecho e marca as palavras da pergunta |
 | `eval/` | Mede a busca, sem chamar o Gemini |
 
-O guia `docs/LifeAdmin_AI_O_que_foi_implementado.pdf` percorre essas mesmas partes com mais detalhe.
+O guia `docs/LifeAdmin_AI_O_que_foi_implementado.pdf` percorre o motor em Python com mais detalhe. A tela descrita nele é a primeira versão, em Streamlit.
 
 ---
 
 # 🧪 Testes
 
-Os testes ficam em `tests/unit/` e não chamam o Gemini. O modelo é substituído por uma função falsa quando a pergunta precisa de uma resposta.
+Os testes de Python ficam em `tests/unit/` e `tests/integration/`. Os da interface ficam ao lado dos componentes, em `web/src`. Nenhum chama o Gemini: o modelo é substituído por uma função falsa quando a pergunta precisa de uma resposta.
 
 ```text
 tests/unit/
@@ -420,18 +437,27 @@ tests/unit/
 ├── test_task_service.py
 ├── test_ai_service.py
 ├── test_gemini_client.py
-├── test_markdown.py
 ├── test_prompt_safety.py
-├── test_chat_sources.py
 └── test_retrieval_eval.py
+
+tests/integration/
+└── test_api.py                  15 testes das rotas
+
+web/src/
+├── lib/text.test.ts             marca-texto e citações
+└── components/ChatView.test.tsx citação que abre o trecho
 ```
 
 ```bash
 pip install -r requirements-dev.txt
 pytest
+
+cd web
+npm ci
+npm test
 ```
 
-O que eles travam: leitura de cada formato, limite de 10 MB, radical “vence”/“vencimento”, sinônimo “luz”/“energia”, soma 530,10 na planilha inteira, prazo que não volta depois de dispensado, prompt que manda usar as fontes, documento que não fecha o próprio bloco, rótulo de cada trecho, HTML escapado na lista de trechos e acerto da busca na avaliação.
+O que eles travam: leitura de cada formato, limite de 10 MB, radical “vence”/“vencimento”, sinônimo “luz”/“energia”, soma 530,10 na planilha inteira, prazo que não volta depois de dispensado, prompt que manda usar as fontes, documento que não fecha o próprio bloco, rótulo de cada trecho, acerto da busca na avaliação, sessões separadas por aba, erro do modelo virando mensagem sem caminho do servidor e citação que só vira botão quando o rótulo existe.
 
 `requirements-dev.txt` inclui `requirements.txt`. Um comando instala tudo que os testes precisam.
 
@@ -465,27 +491,37 @@ O exemplo versionado é o `.env.example`, sem chave real.
 <p align="center">
 
 <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" />
-<img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white" />
+<img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" />
+<img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" />
+<img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" />
+<img src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white" />
+<img src="https://img.shields.io/badge/Tailwind-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" />
 <img src="https://img.shields.io/badge/Google%20Gemini-4285F4?style=flat-square&logo=google&logoColor=white" />
 <img src="https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white" />
 <img src="https://img.shields.io/badge/PyPDF-PDF-9B5FC4?style=flat-square" />
 <img src="https://img.shields.io/badge/OpenPyXL-Excel-9B5FC4?style=flat-square" />
 <img src="https://img.shields.io/badge/Pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white" />
+<img src="https://img.shields.io/badge/Vitest-6E9F18?style=flat-square&logo=vitest&logoColor=white" />
 
 </p>
 
 | Tecnologia | Papel |
 |---|---|
-| **Python** | Linguagem do projeto |
-| **Streamlit** | Tela |
+| **Python** | Regras: leitura, busca, prompt, números e prazos |
+| **FastAPI** | API entre as regras e a tela |
+| **React + TypeScript** | Interface |
+| **Vite** | Servidor de desenvolvimento e build |
+| **Tailwind CSS** | Estilo, com as cores definidas uma vez em `index.css` |
+| **react-markdown** | Resposta formatada, com as citações viradas em botão |
 | **Google Gemini** | Resposta a partir das fontes |
 | **pandas** | Soma, média e ranking da planilha |
 | **pypdf** | Texto de PDF |
 | **openpyxl** | Planilha Excel |
 | **python-dotenv** | Leitura do `.env` |
-| **pytest** | Testes, sem chamar a API |
+| **pytest** | Testes de Python e das rotas, sem chamar o Gemini |
+| **Vitest + Testing Library** | Testes da interface |
 
-As versões estão em `requirements.txt`. Pytest e reportlab ficam em `requirements-dev.txt`.
+As versões de Python estão em `requirements.txt` e `requirements-dev.txt`. As do front estão travadas em `web/package.json` e `web/package-lock.json`.
 
 ---
 
@@ -516,10 +552,13 @@ source .venv/bin/activate
 .venv\Scripts\activate
 ```
 
+Precisa de Python 3.11+ e Node 22+.
+
 ## 3. Instalar as dependências
 
 ```bash
 pip install -r requirements.txt
+cd web && npm ci && cd ..
 ```
 
 Para rodar os testes e a avaliação:
@@ -528,6 +567,7 @@ Para rodar os testes e a avaliação:
 pip install -r requirements-dev.txt
 pytest
 python -m eval.run_retrieval_eval
+cd web && npm test
 ```
 
 ## 4. Configurar a chave
@@ -541,11 +581,29 @@ GEMINI_MODEL=gemini-3.5-flash-lite
 
 ## 5. Abrir a aplicação
 
+Para usar, um servidor só. O build da interface é entregue pela própria API:
+
 ```bash
-streamlit run app/main.py
+cd web && npm run build && cd ..
+uvicorn api.main:app --port 8000
 ```
 
-Envie `data/teste.txt` e `data/gastos.csv` pela sidebar. No chat, pergunte o valor e o vencimento. Em Dados, a soma de `valor` aparece como 530,10. Em Tarefas, confirme ou dispense o prazo.
+Abra http://localhost:8000.
+
+Para mexer na interface, dois terminais. O Vite recarrega a tela a cada mudança e repassa `/api` para a porta 8000:
+
+```bash
+uvicorn api.main:app --reload --port 8000
+```
+
+```bash
+cd web
+npm run dev
+```
+
+Abra http://localhost:5173.
+
+Envie `data/teste.txt` e `data/gastos.csv`. Em Perguntar, pergunte o valor e o vencimento e clique na citação para ver o trecho. Em Dados, a soma de `valor` aparece como 530,10. Em Prazos, confirme ou dispense.
 
 ---
 
@@ -556,7 +614,8 @@ O escopo atual para nestes pontos:
 - A busca é por termos, radical e uma lista de sinônimos escrita à mão. Ainda não há embeddings nem banco vetorial.
 - A avaliação mede a busca, não a qualidade da resposta do Gemini.
 - PDF escaneado, sem texto, não é lido. Não há OCR.
-- Os arquivos vivem na sessão. Não há persistência.
+- Os arquivos vivem na memória da API. Reiniciar o servidor apaga tudo. Não há persistência.
+- A API foi pensada para rodar na sua máquina. Para publicar, faltaria login e um limite de uso por pessoa.
 - Não há login nem publicação.
 - O isolamento das fontes reduz o risco de instrução escondida, mas não garante que o modelo nunca obedeça.
 - Sugestão de prazo depende de uma data perto de palavras como vencimento, prazo ou pagamento.
@@ -565,7 +624,7 @@ O escopo atual para nestes pontos:
 
 # 🗺️ Próximos passos
 
-- [x] Tela em Streamlit, em português
+- [x] Primeira tela em Streamlit, em português
 - [x] Leitura de TXT, PDF, CSV e XLSX
 - [x] Limite de upload e aviso de PDF sem texto
 - [x] Recorte do texto e busca por termos
@@ -576,6 +635,7 @@ O escopo atual para nestes pontos:
 - [x] Citação por trecho e lista de trechos usados na tela
 - [x] Fontes isoladas no prompt contra instrução escondida
 - [x] Testes e avaliação no GitHub Actions
+- [x] API em FastAPI e interface em React, com a citação que abre o trecho original
 - [ ] Busca por embeddings, comparada na mesma avaliação
 - [ ] Avaliação das respostas do Gemini, não só da busca
 - [ ] Tempo, tokens e custo de cada pergunta na tela
@@ -625,6 +685,6 @@ LifeAdmin AI é um assistente em que a fonte enviada pela pessoa é o contexto d
 
 ### ✦ Organizar. Investigar. Entender.
 
-**Python · Streamlit · Google Gemini**
+**Python · FastAPI · React · Google Gemini**
 
 </p>
