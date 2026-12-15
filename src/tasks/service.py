@@ -8,8 +8,18 @@ import pandas as pd
 from src.config import MAX_TASKS_PER_DOCUMENT
 from src.tasks.models import CONFIRMED, PROPOSED, TASK_STATUSES, Task
 
-DATE_PATTERN = re.compile(
-    r"\b(\d{1,2}/\d{1,2}/\d{4}|\d{4}-\d{2}-\d{2}|\d{1,2}-\d{1,2}-\d{4})\b"
+MONTHS = ("jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez")
+
+# Todos os padrões rodam sobre o texto sem acento e em minúsculas (ver _fold).
+DAY_MONTH_YEAR = re.compile(
+    r"(?<!\d)(?<!\d[/.-])(\d{1,2})(?:/(\d{1,2})/(\d{4}|\d{2})|([.-])(\d{1,2})\4(\d{4}))(?![\d/]|-\d)"
+)
+YEAR_MONTH_DAY = re.compile(r"(?<!\d)(?<!\d[/.-])(\d{4})-(\d{2})-(\d{2})(?![\d/]|-\d)")
+DAY_MONTH_NAME_YEAR = re.compile(
+    r"(?<!\d)(\d{1,2})o?(?:\s+de\s+|\s*[/-]\s*|\s+)"
+    r"(janeiro|fevereiro|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro"
+    r"|jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\.?"
+    r"(?:(?:\s+de\s+|\s*[/-]\s*|\s+)(\d{4})|[/-](\d{2}))(?!\d)"
 )
 TOKEN_PATTERN = re.compile(r"[a-z0-9]+")
 DEADLINE_HINTS = (
@@ -21,7 +31,23 @@ DEADLINE_HINTS = (
     "expir",
     "pagament",
     "pagar",
+    "termino",
 )
+# Datas que aparecem perto de um prazo, mas são outra coisa.
+OTHER_DATE_HINTS = (
+    "emissao",
+    "emitid",
+    "leitura",
+    "assinatura",
+    "assinad",
+    "nascimento",
+    "inicio",
+    "competencia",
+    "referencia",
+    "processamento",
+)
+# Palavras que só ligam uma data à anterior: "25/10, 25/11 e 25/12".
+CONNECTORS = frozenset({"e", "ou", "a", "ate", "de", "em"})
 
 def propose_tasks(documents: list[dict]) -> list[dict[str, str]]:
     # A data só conta se o texto perto dela falar de prazo.
@@ -82,33 +108,111 @@ def confirmed_tasks(tasks: list[dict]) -> list[dict]:
     return [task for task in tasks if task.get("status") == CONFIRMED]
 
 def _from_text(source_name: str, text: str) -> list[dict[str, str]]:
-    lines = text.splitlines()
+    lines = [line.strip() for line in text.splitlines()]
     found: list[dict[str, str]] = []
-    seen: set[tuple[str, str]] = set()
+    seen: set[str] = set()
 
-    for index, _line in enumerate(lines):
-        window = " ".join(part.strip() for part in lines[index:index + 2] if part.strip())
+    for index, line in enumerate(lines):
+        previous = lines[index - 1] if index else ""
+        following = lines[index + 1] if index + 1 < len(lines) else ""
 
-        if not window or not _has_deadline_signal(window):
-            continue
-
-        for due_date in _dates_in(window):
-            key = (source_name, due_date)
-
-            if key in seen:
+        for due_date in _deadlines_in(line, previous, following):
+            if due_date in seen:
                 continue
 
-            seen.add(key)
+            seen.add(due_date)
+            # Sem rótulo na própria linha, as vizinhas explicam a data.
+            parts = [line] if _labels_in(_fold(line)) else [previous, line, following]
             found.append(
                 _task(
                     source_name=source_name,
                     title=f"Prazo em {due_date}",
                     due_date=due_date,
-                    evidence=_shorten(window),
+                    evidence=_shorten(" ".join(part for part in parts if part)),
                 )
             )
 
     return found
+
+def _deadlines_in(line: str, previous: str, following: str) -> list[str]:
+    # Cada data pertence ao rótulo mais próximo. "Emissão" não é prazo, mesmo
+    # quando a linha de baixo fala de vencimento.
+    folded = _fold(line)
+    dates = _find_dates(folded)
+
+    if not dates:
+        return []
+
+    before = _neighbor_labels(previous)
+    gaps = _text_before_each_date(folded, dates)
+
+    if not any(_has_words(gap) for gap in gaps) and not _has_words(folded[dates[-1][1]:]):
+        return _deadlines_in_bare_line(dates, before, _neighbor_labels(following))
+
+    found = []
+    is_deadline: bool | None = None
+
+    for position, (_start, end, due_date) in enumerate(dates):
+        gap = gaps[position]
+        labels = _labels_in(gap)
+
+        if labels:
+            is_deadline = labels[-1]
+        elif ":" in gap:
+            # Começou outro campo, como "Data: 02/10/2026".
+            is_deadline = None
+        elif position == 0:
+            is_deadline = before[-1] if before else None
+
+            if is_deadline is None and len(dates) == 1:
+                # "25/10/2026 é o prazo final"
+                is_deadline = next(iter(_labels_in(folded[end:])), None)
+
+        if is_deadline:
+            found.append(due_date)
+
+    return found
+
+def _deadlines_in_bare_line(
+    dates: list[tuple[int, int, str]],
+    before: list[bool],
+    after: list[bool],
+) -> list[str]:
+    # Linha só com datas. O rótulo está na linha de cima ou, em alguns PDFs, na de baixo.
+    labels = before or after
+
+    if not labels:
+        return []
+
+    # "Emissão   Vencimento" em cima de duas datas: uma para cada, na ordem.
+    if len(labels) == len(dates):
+        return [date[2] for date, is_deadline in zip(dates, labels) if is_deadline]
+
+    return [date[2] for date in dates] if labels[-1] else []
+
+def _neighbor_labels(line: str) -> list[bool]:
+    # Se a linha vizinha já tem data, o rótulo é dela.
+    folded = _fold(line)
+    return [] if _find_dates(folded) else _labels_in(folded)
+
+def _labels_in(folded: str) -> list[bool]:
+    # True para rótulo de prazo, False para rótulo de outra data, na ordem do texto.
+    labels = []
+
+    for token in TOKEN_PATTERN.findall(folded):
+        if token.startswith(DEADLINE_HINTS):
+            labels.append(True)
+        elif token.startswith(OTHER_DATE_HINTS):
+            labels.append(False)
+
+    return labels
+
+def _text_before_each_date(folded: str, dates: list[tuple[int, int, str]]) -> list[str]:
+    starts = [0, *(end for _start, end, _date in dates)]
+    return [folded[begin:date[0]] for begin, date in zip(starts, dates)]
+
+def _has_words(folded: str) -> bool:
+    return any(token not in CONNECTORS for token in re.findall(r"[a-z]+", folded))
 
 def _from_dataframe(source_name: str, frame: pd.DataFrame) -> list[dict[str, str]]:
     deadline_columns = [
@@ -188,16 +292,35 @@ def _row_label(row: pd.Series, deadline_column: object) -> str:
 
     return ""
 
-def _dates_in(text: str) -> list[str]:
-    found: list[str] = []
+def _find_dates(folded: str) -> list[tuple[int, int, str]]:
+    # (começo, fim, "dd/mm/aaaa"), na ordem do texto. 25/10/2026 é 25 de outubro.
+    found = []
 
-    for match in DATE_PATTERN.finditer(text):
-        normalized = _parse_date_token(match.group(1))
+    for match in DAY_MONTH_YEAR.finditer(folded):
+        day, month, year, _separator, other_month, other_year = match.groups()
+        found.append((match, day, month or other_month, year or other_year))
 
-        if normalized and normalized not in found:
-            found.append(normalized)
+    for match in YEAR_MONTH_DAY.finditer(folded):
+        year, month, day = match.groups()
+        found.append((match, day, month, year))
 
-    return found
+    for match in DAY_MONTH_NAME_YEAR.finditer(folded):
+        day, name, year, short_year = match.groups()
+        found.append((match, day, MONTHS.index(name[:3]) + 1, year or short_year))
+
+    dates = []
+
+    for match, day, month, year in found:
+        full_year = int(year) + 2000 if len(year) == 2 else int(year)
+
+        try:
+            due_date = date(full_year, int(month), int(day))
+        except ValueError:
+            continue
+
+        dates.append((match.start(), match.end(), due_date.strftime("%d/%m/%Y")))
+
+    return sorted(dates)
 
 def _normalize_date(value: object) -> str | None:
     if value is None:
@@ -220,37 +343,11 @@ def _normalize_date(value: object) -> str | None:
     if not text or text.lower() in {"nat", "nan", "none"}:
         return None
 
-    parsed = _parse_date_token(text[:10])
-
-    if parsed:
-        return parsed
-
-    match = DATE_PATTERN.search(text)
-
-    if not match:
-        return None
-
-    return _parse_date_token(match.group(1))
-
-def _parse_date_token(token: str) -> str | None:
-    # Dia, mês e ano. 25/10/2026 é 25 de outubro.
-    for pattern in ("%d/%m/%Y", "%Y-%m-%d", "%d-%m-%Y"):
-        try:
-            return datetime.strptime(token, pattern).strftime("%d/%m/%Y")
-        except ValueError:
-            continue
-
-    return None
+    dates = _find_dates(_fold(text))
+    return dates[0][2] if dates else None
 
 def _has_deadline_signal(text: str) -> bool:
-    folded = _fold(text)
-
-    for token in TOKEN_PATTERN.findall(folded):
-        for hint in DEADLINE_HINTS:
-            if token == hint or token.startswith(hint):
-                return True
-
-    return False
+    return True in _labels_in(_fold(text))
 
 def _fold(text: str) -> str:
     normalized = unicodedata.normalize("NFKD", text.casefold())

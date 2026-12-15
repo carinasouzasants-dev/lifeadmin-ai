@@ -13,7 +13,7 @@ import time
 from collections import OrderedDict
 from dataclasses import dataclass, field
 
-from src.tasks.service import sync_tasks
+from src.tasks.service import propose_tasks, sync_tasks
 
 SESSION_ID_PATTERN = re.compile(r"^[A-Za-z0-9-]{8,64}$")
 MAX_SESSIONS = 200
@@ -28,7 +28,12 @@ class Session:
     last_seen: float = field(default_factory=time.monotonic)
 
     def add_document(self, document: dict) -> None:
-        # Mesmo nome substitui o arquivo antigo.
+        # Mesmo nome substitui o arquivo antigo. Prazo que só existia na versão
+        # antiga sai; o que continua no arquivo mantém a decisão da pessoa.
+        still_there = {task["id"] for task in propose_tasks([document])}
+        self.tasks = [
+            t for t in self.tasks if t["source_name"] != document["name"] or t["id"] in still_there
+        ]
         self.documents = [d for d in self.documents if d["name"] != document["name"]]
         self.documents.append(document)
         self.sync()

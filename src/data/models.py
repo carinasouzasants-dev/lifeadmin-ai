@@ -22,3 +22,4 @@ class DatasetSummary:
     breakdown: tuple[CategoryTotal, ...]
     breakdown_value_column: str | None
     breakdown_category_column: str | None
+    total_rows_ignored: int = 0

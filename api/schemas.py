@@ -53,6 +53,8 @@ class DatasetOut(BaseModel):
     breakdown_category_column: str | None
     sample: list[dict]
     sample_truncated: bool
+    warning: str | None
+    total_rows_ignored: int
 
 
 class TaskOut(BaseModel):

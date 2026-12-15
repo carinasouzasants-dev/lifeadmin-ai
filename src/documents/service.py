@@ -72,7 +72,7 @@ def _warning_for(name: str, content: object) -> str | None:
     if isinstance(content, pd.DataFrame):
         if content.empty:
             return "Esta planilha não tem linhas."
-        return None
+        return " ".join(content.attrs.get("warnings", [])) or None
 
     if str(content).strip():
         return None

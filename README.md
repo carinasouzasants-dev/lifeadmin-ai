@@ -18,7 +18,7 @@
 <img src="https://img.shields.io/badge/FastAPI-API-9B5FC4?style=for-the-badge&logo=fastapi&logoColor=white" />
 <img src="https://img.shields.io/badge/React-TypeScript-9B5FC4?style=for-the-badge&logo=react&logoColor=white" />
 <img src="https://img.shields.io/badge/Google%20Gemini-GenAI-9B5FC4?style=for-the-badge&logo=google&logoColor=white" />
-<img src="https://img.shields.io/badge/Testes-54%20pytest%20%2B%2011%20vitest-9B5FC4?style=for-the-badge&logo=pytest&logoColor=white" />
+<img src="https://img.shields.io/badge/Testes-95%20pytest%20%2B%2014%20vitest-9B5FC4?style=for-the-badge&logo=pytest&logoColor=white" />
 <img src="https://img.shields.io/badge/Busca-acerto%404%20100%25-9B5FC4?style=for-the-badge" />
 <img src="https://img.shields.io/badge/Idioma-Portugu%C3%AAs-9B5FC4?style=for-the-badge" />
 
@@ -75,8 +75,10 @@ A tela está em português: Perguntar, Documentos, Dados e Prazos. O visual é e
 - Cada trecho tem rótulo, como `conta.txt · trecho 2`. A resposta cita esse rótulo e a tela mostra os trechos usados.
 - O texto dos arquivos vai isolado no prompt. Um documento não consegue dar ordens ao modelo.
 - Calcula soma, média, mínimo, máximo e ranking em pandas, sobre a tabela inteira.
+- Lê `R$ 1.200,00`, `1.200` e `342,80` na mesma coluna. Célula que não é número fica fora da soma e vira aviso na tela.
+- Deixa a linha de “Total” fora da soma, para não contar o mesmo valor duas vezes.
 - Sugere prazos encontrados nas fontes. A sugestão fica pendente até a confirmação.
-- Tem uma avaliação da busca com 46 perguntas, 54 testes em pytest e 11 em vitest. Nenhum chama a API do Gemini.
+- Tem uma avaliação da busca com 46 perguntas, 95 testes em pytest e 14 em vitest. Nenhum chama a API do Gemini.
 - O GitHub Actions roda os testes da API, os testes da interface, o build e a avaliação a cada push.
 
 O modelo só é chamado quando já existe um arquivo com texto legível. Sem fonte, a tela responde com uma frase fixa e não gasta uma chamada.
@@ -172,7 +174,7 @@ src/documents/router.py
 |:---:|---|
 | `.txt` | Texto |
 | `.pdf` | Texto. PDF sem texto gera aviso de OCR |
-| `.csv` | Tabela do pandas. `342,80` vira número |
+| `.csv` | Tabela do pandas. `342,80`, `1.200` e `R$ 1.200,00` viram número |
 | `.xlsx` | Tabela do pandas |
 
 `src/documents/service.py` aplica o limite de 10 MB e grava o aviso no documento. Arquivo grande é recusado antes da leitura.
@@ -266,6 +268,7 @@ O perfil da tabela é calculado em `src/data/service.py` e entra no prompt mesmo
 Planilha inteira
       │
       ├── ignora coluna de id, código ou índice
+      ├── tira as linhas de total e subtotal
       ├── soma, média, mínimo e máximo das colunas numéricas
       └── até 5 categorias, a maior primeiro
 ```
@@ -273,6 +276,8 @@ Planilha inteira
 O trecho de tabela enviado junto é limitado às primeiras 40 linhas. O prompt deixa isso claro: os números do perfil usam todas as linhas. O modelo não deve completar linhas que não foram mostradas.
 
 Na tela de Dados, os mesmos números aparecem como Soma, Média, Mínimo e Máximo.
+
+`1.200` sozinho é ambíguo: pode ser mil e duzentos ou 1,2. As outras células da coluna decidem. Se nenhuma der pista, vale o jeito brasileiro, e a tela avisa como o número foi lido.
 
 O exemplo `data/gastos.csv` tem três linhas:
 
@@ -288,7 +293,9 @@ A soma de `valor` é 530,10. Esse número vem do pandas.
 
 # ✓ Prazos e confirmação
 
-Uma data vira sugestão quando o texto perto dela fala de prazo. Os sinais são trechos como `venc`, `prazo`, `validade`, `expir`, `pagament` e `pagar`. A data é lida no formato dia/mês/ano.
+Uma data vira sugestão quando o rótulo mais próximo dela fala de prazo. Os sinais são trechos como `venc`, `prazo`, `validade`, `expir`, `pagament`, `pagar` e `termino`. Rótulos como emissão, leitura, início e assinatura dizem que a data é outra coisa, mesmo quando a linha de baixo fala de vencimento.
+
+A data é lida como `25/10/2026`, `25/10/26`, `25.10.2026`, `25/out/2026` ou `25 de outubro de 2026`.
 
 ```text
 Documento ou planilha
@@ -302,6 +309,8 @@ Sugestão  ·  aguardando confirmação
         ├── Confirmar  → tarefa confirmada
         └── Dispensar  → não volta na próxima sincronização
 ```
+
+Se o arquivo for reenviado com o mesmo nome, o prazo que sumiu dele sai da lista. O que continua mantém a decisão da pessoa.
 
 Há no máximo 30 sugestões por arquivo. A origem continua marcada como inferida. A evidência, o trecho de onde a data saiu, abre em “Onde a data aparece”.
 
@@ -441,7 +450,7 @@ tests/unit/
 └── test_retrieval_eval.py
 
 tests/integration/
-└── test_api.py                  15 testes das rotas
+└── test_api.py                  rotas da API
 
 web/src/
 ├── lib/text.test.ts             marca-texto e citações
@@ -457,7 +466,7 @@ npm ci
 npm test
 ```
 
-O que eles travam: leitura de cada formato, limite de 10 MB, radical “vence”/“vencimento”, sinônimo “luz”/“energia”, soma 530,10 na planilha inteira, prazo que não volta depois de dispensado, prompt que manda usar as fontes, documento que não fecha o próprio bloco, rótulo de cada trecho, acerto da busca na avaliação, sessões separadas por aba, erro do modelo virando mensagem sem caminho do servidor e citação que só vira botão quando o rótulo existe.
+O que eles travam: leitura de cada formato, limite de 10 MB, radical “vence”/“vencimento”, sinônimo “luz”/“energia”, soma 530,10 na planilha inteira, `R$` e ponto de milhar na mesma coluna, linha de total fora da soma, emissão que não vira prazo, prazo que não volta depois de dispensado, prompt que manda usar as fontes, documento que não fecha o próprio bloco, rótulo de cada trecho, acerto da busca na avaliação, sessões separadas por aba, erro do modelo virando mensagem sem caminho do servidor e citação que só vira botão quando o rótulo existe.
 
 `requirements-dev.txt` inclui `requirements.txt`. Um comando instala tudo que os testes precisam.
 
@@ -618,7 +627,8 @@ O escopo atual para nestes pontos:
 - A API foi pensada para rodar na sua máquina. Para publicar, faltaria login e um limite de uso por pessoa.
 - Não há login nem publicação.
 - O isolamento das fontes reduz o risco de instrução escondida, mas não garante que o modelo nunca obedeça.
-- Sugestão de prazo depende de uma data perto de palavras como vencimento, prazo ou pagamento.
+- Sugestão de prazo depende de uma data perto de palavras como vencimento, prazo ou pagamento. Data sem ano (`25/10`) não é lida.
+- O modelo recebe os totais da planilha inteira, mas só as primeiras 40 linhas. Pergunta com filtro, como “quanto gastei em março?”, pode ficar sem resposta numa planilha maior.
 
 ---
 
@@ -636,6 +646,8 @@ O escopo atual para nestes pontos:
 - [x] Fontes isoladas no prompt contra instrução escondida
 - [x] Testes e avaliação no GitHub Actions
 - [x] API em FastAPI e interface em React, com a citação que abre o trecho original
+- [x] Somas e prazos corrigidos com planilhas e contas bagunçadas
+- [ ] Pergunta com filtro calculada em pandas sobre a planilha inteira (function calling)
 - [ ] Busca por embeddings, comparada na mesma avaliação
 - [ ] Avaliação das respostas do Gemini, não só da busca
 - [ ] Tempo, tokens e custo de cada pergunta na tela
