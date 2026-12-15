@@ -2,7 +2,7 @@ from html import escape
 
 import streamlit as st
 
-from src.ai.ai_service import answer_without_model, investigate
+from src.ai.ai_service import answer_without_model, investigate_with_sources
 from src.ai.gemini_client import generate_response
 from src.ui.markdown import render_markdown
 
@@ -39,7 +39,9 @@ def render_conversation() -> None:
         if message["role"] == "user":
             pieces.append(user_message_html(message["content"]))
         else:
-            pieces.append(assistant_message_html(message["content"]))
+            pieces.append(
+                assistant_message_html(message["content"], message.get("sources", []))
+            )
 
     pieces.append("</div>")
     st.html("".join(pieces))
@@ -52,11 +54,42 @@ def user_message_html(content: str) -> str:
         "</div>"
     )
 
-def assistant_message_html(content: str) -> str:
+def assistant_message_html(content: str, sources: list[dict] | None = None) -> str:
     return (
         '<div class="message-row message-row-assistant">'
-        f'<div class="message-assistant">{render_markdown(str(content))}</div>'
+        '<div class="message-assistant">'
+        f"{render_markdown(str(content))}"
+        f"{sources_html(sources or [])}"
         "</div>"
+        "</div>"
+    )
+
+
+SOURCE_PREVIEW_CHARS = 280
+
+
+def sources_html(sources: list[dict]) -> str:
+    # Mostra o que foi enviado ao modelo, para a pessoa conferir a resposta.
+    if not sources:
+        return ""
+
+    items = []
+    for source in sources:
+        text = " ".join(str(source.get("content", "")).split())
+        if len(text) > SOURCE_PREVIEW_CHARS:
+            text = text[:SOURCE_PREVIEW_CHARS].rstrip() + "…"
+        items.append(
+            "<li>"
+            f'<span class="source-label">{escape(str(source.get("label", "")))}</span>'
+            f'<span class="source-text">{escape(text)}</span>'
+            "</li>"
+        )
+
+    return (
+        '<details class="message-sources">'
+        f"<summary>Trechos usados ({len(sources)})</summary>"
+        f"<ul>{''.join(items)}</ul>"
+        "</details>"
     )
 
 def handle_chat_input() -> None:
@@ -75,27 +108,35 @@ def handle_chat_input() -> None:
             "content": prompt,
         }
     )
+    answer, sources = generate_assistant_response(prompt)
     st.session_state.messages.append(
         {
             "role": "assistant",
-            "content": generate_assistant_response(prompt),
+            "content": answer,
+            "sources": sources,
         }
     )
     st.rerun()
 
-def generate_assistant_response(question: str) -> str:
+def generate_assistant_response(question: str) -> tuple[str, list[dict]]:
     documents = list(st.session_state.processed_documents)
     direct_answer = answer_without_model(documents)
 
     if direct_answer is not None:
-        return direct_answer
+        return direct_answer, []
 
     try:
         with st.spinner("Investigando suas fontes..."):
-            return investigate(question, documents, generate_response)
+            result = investigate_with_sources(question, documents, generate_response)
     except Exception as error:
         return (
             "Não consegui concluir a investigação "
             "porque houve um erro ao conectar com o modelo.\n\n"
             f"Erro: `{error}`"
-        )
+        ), []
+
+    sources = [
+        {"label": item.reference, "content": item.content}
+        for item in result.evidence
+    ]
+    return result.answer, sources
