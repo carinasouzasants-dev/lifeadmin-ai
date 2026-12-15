@@ -1,3 +1,4 @@
+import re
 import unicodedata
 
 import pandas as pd
@@ -8,9 +9,14 @@ IDENTIFIER_COLUMNS = frozenset({"id", "codigo", "code", "index", "idx"})
 
 BREAKDOWN_LIMIT = 5
 
+# Linha que já é a soma das outras. "Total Pass" não entra: o nome precisa ser só isso.
+TOTAL_LABEL = re.compile(r"(sub[ -]?)?(total|totais)( geral| final)?|soma( total)?")
+
 def summarize_dataframe(frame: pd.DataFrame) -> DatasetSummary:
     # A soma é calculada aqui, não pelo modelo.
     column_names = tuple(str(column) for column in frame.columns)
+    row_count = int(len(frame))
+    frame, total_rows_ignored = _without_total_rows(frame)
     numeric = tuple(_numeric_summaries(frame))
     value_column = numeric[0].column if numeric else None
     category_column = _first_text_column(frame, skip={value_column} if value_column else set())
@@ -22,12 +28,13 @@ def summarize_dataframe(frame: pd.DataFrame) -> DatasetSummary:
         )
 
     return DatasetSummary(
-        row_count=int(len(frame)),
+        row_count=row_count,
         column_names=column_names,
         numeric=numeric,
         breakdown=breakdown,
         breakdown_value_column=value_column,
         breakdown_category_column=category_column,
+        total_rows_ignored=total_rows_ignored,
     )
 
 def render_profile(
@@ -46,6 +53,12 @@ def render_profile(
         lines.append(
             "O trecho da tabela enviado com este perfil está limitado às "
             f"primeiras {excerpt_row_limit} linhas. Os números abaixo usam todas as linhas."
+        )
+
+    if summary.total_rows_ignored:
+        lines.append(
+            f"{describe_total_rows(summary.total_rows_ignored)}, "
+            "para não contar o mesmo valor duas vezes."
         )
 
     for column in summary.numeric:
@@ -71,6 +84,12 @@ def render_profile(
         lines.append("Esta planilha não tem colunas numéricas para somar.")
 
     return "\n".join(lines)
+
+def describe_total_rows(count: int) -> str:
+    if count == 1:
+        return "1 linha de total ficou fora da soma"
+
+    return f"{count} linhas de total ficaram fora da soma"
 
 def format_number(value: float) -> str:
     # Arredonda para a soma não aparecer como 530.099999.
@@ -116,13 +135,36 @@ def _numeric_summaries(frame: pd.DataFrame) -> list[NumericSummary]:
     return summaries
 
 def _is_identifier(column: str) -> bool:
-    folded = unicodedata.normalize("NFKD", column.casefold())
-    folded = "".join(
+    return _fold(column) in IDENTIFIER_COLUMNS
+
+def _fold(text: str) -> str:
+    normalized = unicodedata.normalize("NFKD", text.casefold())
+    return "".join(
         character
-        for character in folded
+        for character in normalized
         if not unicodedata.combining(character)
     )
-    return folded in IDENTIFIER_COLUMNS
+
+def _without_total_rows(frame: pd.DataFrame) -> tuple[pd.DataFrame, int]:
+    if frame.empty:
+        return frame, 0
+
+    # O rótulo vale na primeira célula preenchida. "Total" numa coluna do meio é categoria.
+    first_filled = frame.astype(object).bfill(axis=1).iloc[:, 0]
+    is_total = first_filled.map(_is_total_label).astype(bool)
+    ignored = int(is_total.sum())
+
+    # Planilha que só tem a linha de total continua com o número dela.
+    if not ignored or ignored == len(frame):
+        return frame, 0
+
+    return frame[~is_total], ignored
+
+def _is_total_label(value: object) -> bool:
+    if not isinstance(value, str):
+        return False
+
+    return bool(TOTAL_LABEL.fullmatch(_fold(value).strip(" :.")))
 
 def _first_text_column(frame: pd.DataFrame, skip: set[str]) -> str | None:
     for column in frame.columns:

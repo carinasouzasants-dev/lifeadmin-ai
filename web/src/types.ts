@@ -34,6 +34,8 @@ export type Dataset = {
   breakdown_category_column: string | null;
   sample: Record<string, string | number | boolean | null>[];
   sample_truncated: boolean;
+  warning: string | null;
+  total_rows_ignored: number;
 };
 
 export type TaskStatus = "proposed" | "confirmed" | "dismissed";

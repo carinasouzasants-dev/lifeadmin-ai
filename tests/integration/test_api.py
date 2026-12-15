@@ -135,3 +135,44 @@ def test_session_store_evicts_oldest():
     for sid in ("sessao-aaaa-1", "sessao-bbbb-2", "sessao-cccc-3"):
         store.get(sid)
     assert len(store) == 2
+
+
+def test_replacing_a_file_drops_deadlines_it_no_longer_has(client):
+    upload(client, BILL)
+    upload(client, ("conta.txt", b"Vencimento: 10/11/2026", "text/plain"))
+
+    tasks = client.get("/api/tasks", headers=SESSION).json()
+
+    assert [t["due_date"] for t in tasks] == ["10/11/2026"]
+
+
+def test_replacing_a_file_keeps_the_decision_on_the_same_deadline(client):
+    upload(client, BILL)
+    task = client.get("/api/tasks", headers=SESSION).json()[0]
+    client.patch(f"/api/tasks/{task['id']}", json={"status": "confirmed"}, headers=SESSION)
+
+    upload(client, BILL)
+
+    tasks = client.get("/api/tasks", headers=SESSION).json()
+    assert [(t["id"], t["status"]) for t in tasks] == [(task["id"], "confirmed")]
+
+
+def test_spreadsheet_warning_reaches_the_screen_and_the_prompt(client, prompts):
+    sheet = "item;valor\na;100,00\nb;100,00\nc;100,00\nd;100,00\ne;a combinar\n".encode()
+    added = upload(client, ("gastos.csv", sheet, "text/csv")).json()["added"]
+    client.post("/api/ask", json={"question": "Quanto gastei?"}, headers=SESSION)
+    dataset = client.get("/api/datasets", headers=SESSION).json()[0]
+
+    assert "a combinar" in added[0]["warning"]
+    assert "a combinar" in dataset["warning"]
+    assert "a combinar" in prompts[0]
+
+
+def test_dataset_tells_how_many_total_rows_were_ignored(client):
+    sheet = "item;valor\na;100,00\nb;200,00\nTotal;300,00\n".encode()
+    upload(client, ("gastos.csv", sheet, "text/csv"))
+
+    dataset = client.get("/api/datasets", headers=SESSION).json()[0]
+
+    assert dataset["numeric"][0]["total"] == 300
+    assert dataset["total_rows_ignored"] == 1

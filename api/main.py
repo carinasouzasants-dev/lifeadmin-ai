@@ -214,6 +214,8 @@ def _dataset_out(document: dict) -> DatasetOut:
         breakdown_category_column=summary.breakdown_category_column,
         sample=records,
         sample_truncated=summary.row_count > SAMPLE_ROWS,
+        warning=document.get("warning"),
+        total_rows_ignored=summary.total_rows_ignored,
     )
 
 

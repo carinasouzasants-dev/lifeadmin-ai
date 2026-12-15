@@ -1,3 +1,4 @@
+import { TriangleAlert } from "lucide-react";
 import { formatNumber } from "../lib/text";
 import type { Dataset } from "../types";
 import { EmptyState, PageHeader } from "./Page";
@@ -26,6 +27,14 @@ function DatasetBlock({ dataset }: { dataset: Dataset }) {
   const main = dataset.numeric[0];
   const max = Math.max(...dataset.breakdown.map((b) => b.total), 0);
 
+  const ignored = dataset.total_rows_ignored;
+  const notes = [
+    dataset.warning,
+    ignored
+      ? `${ignored} ${ignored === 1 ? "linha de total ficou" : "linhas de total ficaram"} fora da soma, para não contar duas vezes.`
+      : null,
+  ].filter(Boolean);
+
   return (
     <section aria-labelledby={`ds-${dataset.name}`}>
       <h2 id={`ds-${dataset.name}`} className="font-display text-2xl font-semibold">
@@ -34,6 +43,12 @@ function DatasetBlock({ dataset }: { dataset: Dataset }) {
       <p className="mt-1 text-sm text-mute">
         {dataset.rows} {dataset.rows === 1 ? "linha" : "linhas"} e {dataset.columns.length} colunas
       </p>
+      {notes.map((note) => (
+        <p key={note} className="mt-3 flex gap-2 text-sm text-amber">
+          <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
+          {note}
+        </p>
+      ))}
 
       {main ? (
         <div className="mt-6 grid gap-8 md:grid-cols-[1.1fr_1fr]">
