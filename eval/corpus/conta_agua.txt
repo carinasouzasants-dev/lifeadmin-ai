@@ -1,0 +1,28 @@
+SERVIÇO MUNICIPAL DE ÁGUA E ESGOTO — CONTA DE ÁGUA
+Documento fictício para avaliação do LifeAdmin AI.
+
+Matrícula do imóvel: 000000 (fictícia)
+Endereço: Rua das Acácias, 120, apto 302
+Categoria: residencial
+
+Mês de referência: outubro de 2026
+Leitura anterior: 1.203 m³ em 10/09/2026
+Leitura atual: 1.214 m³ em 10/10/2026
+Consumo do mês: 11 m³ de água
+
+Tarifa de água: R$ 58,20
+Tarifa de esgoto (80% do valor da água): R$ 46,56
+Taxa de coleta de lixo: R$ 12,64
+Total da conta: R$ 117,40
+
+Data de vencimento: 18/10/2026.
+Contas pagas com atraso recebem multa de 2% e atualização monetária.
+Após 30 dias de atraso, o fornecimento de água pode ser suspenso, com aviso prévio.
+
+Tarifa social: famílias inscritas no Cadastro Único podem pedir desconto na tarifa no atendimento presencial.
+
+Vazamentos: se o consumo subir sem explicação, verifique a caixa d'água e as descargas.
+Vazamentos dentro do imóvel são responsabilidade do morador; vazamentos na calçada devem ser comunicados à companhia.
+
+Qualidade da água: as análises do mês estão disponíveis no portal da companhia.
+Falta de água: ligue para a central de atendimento pelo número impresso no canhoto.

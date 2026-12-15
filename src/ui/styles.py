@@ -272,6 +272,37 @@ def inject_styles() -> None:
             margin: 0.55rem 0;
         }
 
+        .message-sources {
+            margin-top: 0.9rem;
+            padding: 0.55rem 0.8rem;
+            border: 1px solid #2a2433;
+            border-radius: 10px;
+            background: #14121a;
+            font-size: 0.85rem;
+        }
+
+        .message-sources summary {
+            cursor: pointer;
+            color: #c88ae8;
+            font-weight: 600;
+        }
+
+        .message-sources ul {
+            margin: 0.6rem 0 0;
+            padding-left: 1rem;
+        }
+
+        .message-sources .source-label {
+            display: block;
+            color: #f7f4fa;
+            font-weight: 600;
+        }
+
+        .message-sources .source-text {
+            display: block;
+            color: #aaa3b5;
+        }
+
         .message-assistant li::marker {
             color: #9b5fc4;
         }

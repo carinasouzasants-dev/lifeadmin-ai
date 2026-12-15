@@ -1,0 +1,40 @@
+CONTRATO DE LOCAÇÃO RESIDENCIAL — RESUMO DAS CLÁUSULAS
+Documento fictício para avaliação do LifeAdmin AI.
+
+Locador: Proprietário Exemplo. Locatário: Morador Exemplo.
+Imóvel: Rua das Acácias, 120, apto 302, com uma vaga de garagem.
+
+Cláusula 1 — Prazo
+A locação tem prazo de 30 meses, com início em 01/03/2026 e término em 31/08/2028.
+
+Cláusula 2 — Valor e pagamento
+O aluguel mensal é de R$ 1.850,00.
+O pagamento deve ser feito até o dia 5 de cada mês, por transferência para a conta indicada pelo locador.
+Pagamento após o dia 5 gera multa de 10% sobre o aluguel e juros de 1% ao mês.
+
+Cláusula 3 — Reajuste
+O aluguel será reajustado a cada 12 meses pelo índice IGP-M acumulado no período.
+O primeiro reajuste ocorre em março de 2027.
+
+Cláusula 4 — Encargos
+O condomínio, o IPTU, a conta de energia e a conta de água ficam por conta do locatário.
+O valor atual do condomínio é de R$ 420,00 por mês, pago diretamente à administradora.
+O IPTU de 2026 foi parcelado em 10 vezes de R$ 96,00.
+
+Cláusula 5 — Garantia
+A garantia é uma caução de três aluguéis, ou seja, R$ 5.550,00, depositada em conta poupança.
+A caução é devolvida corrigida ao fim do contrato, descontados eventuais danos ao imóvel.
+
+Cláusula 6 — Rescisão antecipada
+Se o locatário devolver o imóvel antes do fim do prazo, paga multa de três aluguéis, proporcional ao tempo que falta para terminar o contrato.
+A multa não é cobrada se a mudança for por transferência de trabalho para outra cidade, comprovada por escrito, com aviso de 30 dias.
+
+Cláusula 7 — Conservação e reformas
+Pequenos reparos do dia a dia são do locatário. Reformas estruturais são do locador.
+Qualquer obra no imóvel precisa de autorização por escrito do locador.
+
+Cláusula 8 — Animais
+É permitido ter animais de pequeno porte, respeitando o regulamento do condomínio.
+
+Cláusula 9 — Vistoria
+Na entrega das chaves será feita vistoria comparando o estado do imóvel com o laudo de entrada.

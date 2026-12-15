@@ -1,4 +1,6 @@
+from collections import Counter
 from collections.abc import Callable
+from dataclasses import dataclass
 
 import pandas as pd
 
@@ -33,22 +35,34 @@ def answer_without_model(documents: list[dict]) -> str | None:
 
     return None
 
+@dataclass(frozen=True)
+class Investigation:
+    answer: str
+    evidence: tuple[Evidence, ...] = ()
+
+
 def investigate(
     question: str,
     documents: list[dict],
     generate: Callable[[str], str],
 ) -> str:
+    return investigate_with_sources(question, documents, generate).answer
 
+
+def investigate_with_sources(
+    question: str,
+    documents: list[dict],
+    generate: Callable[[str], str],
+) -> Investigation:
+    # Devolve a resposta e os trechos que foram para o modelo, para a tela mostrar.
     direct_answer = answer_without_model(documents)
 
     if direct_answer is not None:
-        return direct_answer
+        return Investigation(direct_answer)
 
-    prompt = build_investigation_prompt(
-        question,
-        collect_evidence(question, documents),
-    )
-    return generate(prompt)
+    evidence = collect_evidence(question, documents)
+    prompt = build_investigation_prompt(question, evidence)
+    return Investigation(generate(prompt), tuple(evidence))
 
 def collect_evidence(question: str, documents: list[dict]) -> list[Evidence]:
     # O resumo da tabela sempre entra. O texto vai só nos trechos ligados à pergunta.
@@ -62,7 +76,7 @@ def collect_evidence(question: str, documents: list[dict]) -> list[Evidence]:
         warning = document.get("warning")
 
         if warning:
-            notes.append(Evidence(source_name, str(warning)))
+            notes.append(Evidence(source_name, str(warning), f"{source_name} · aviso"))
 
         content = document.get("content")
 
@@ -74,6 +88,7 @@ def collect_evidence(question: str, documents: list[dict]) -> list[Evidence]:
                         summarize_dataframe(content),
                         excerpt_row_limit=MAX_SPREADSHEET_ROWS_IN_PROMPT,
                     ),
+                    f"{source_name} · perfil calculado",
                 )
             )
             text = _dataframe_excerpt(content)
@@ -84,8 +99,19 @@ def collect_evidence(question: str, documents: list[dict]) -> list[Evidence]:
             chunks.append(TextChunk(source_name, piece, position))
             position += 1
 
+    # Número do trecho dentro do próprio arquivo, contando a partir de 1.
+    number_in_source: dict[int, int] = {}
+    seen: Counter = Counter()
+    for chunk in chunks:
+        seen[chunk.source_name] += 1
+        number_in_source[chunk.position] = seen[chunk.source_name]
+
     excerpts = [
-        Evidence(chunk.source_name, chunk.text)
+        Evidence(
+            chunk.source_name,
+            chunk.text,
+            f"{chunk.source_name} · trecho {number_in_source[chunk.position]}",
+        )
         for chunk in retrieve_chunks(question, chunks, RETRIEVAL_TOP_K)
     ]
     return notes + profiles + excerpts

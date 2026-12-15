@@ -1,0 +1,370 @@
+[
+ {
+  "id": "q01",
+  "split": "ajuste",
+  "tipo": "literal",
+  "pergunta": "Quando vence a conta de energia?",
+  "fonte": "conta_energia.txt",
+  "evidencia": "Vencimento: 25/10/2026"
+ },
+ {
+  "id": "q02",
+  "split": "teste",
+  "tipo": "parafrase",
+  "pergunta": "Quanto eu pago de luz este mês?",
+  "fonte": "conta_energia.txt",
+  "evidencia": "Valor total a pagar: R$ 342,80"
+ },
+ {
+  "id": "q03",
+  "split": "ajuste",
+  "tipo": "literal",
+  "pergunta": "Qual foi o consumo de kWh no período?",
+  "fonte": "conta_energia.txt",
+  "evidencia": "Consumo do período: 285 kWh"
+ },
+ {
+  "id": "q04",
+  "split": "teste",
+  "tipo": "parafrase",
+  "pergunta": "Por que a eletricidade ficou mais cara no inverno?",
+  "fonte": "conta_energia.txt",
+  "evidencia": "uso de aquecedor"
+ },
+ {
+  "id": "q05",
+  "split": "ajuste",
+  "tipo": "literal",
+  "pergunta": "Qual bandeira tarifária foi aplicada?",
+  "fonte": "conta_energia.txt",
+  "evidencia": "bandeira amarela"
+ },
+ {
+  "id": "q06",
+  "split": "teste",
+  "tipo": "parafrase",
+  "pergunta": "O que acontece se eu atrasar a fatura da luz?",
+  "fonte": "conta_energia.txt",
+  "evidencia": "multa de 2% sobre o valor"
+ },
+ {
+  "id": "q07",
+  "split": "ajuste",
+  "tipo": "parafrase",
+  "pergunta": "Como coloco a conta de luz no débito automático?",
+  "fonte": "conta_energia.txt",
+  "evidencia": "cadastrar o débito automático"
+ },
+ {
+  "id": "q08",
+  "split": "teste",
+  "tipo": "literal",
+  "pergunta": "Quanto custa a iluminação pública na fatura?",
+  "fonte": "conta_energia.txt",
+  "evidencia": "iluminação pública: R$ 24,10"
+ },
+ {
+  "id": "q09",
+  "split": "ajuste",
+  "tipo": "literal",
+  "pergunta": "Qual o valor da conta de água?",
+  "fonte": "conta_agua.txt",
+  "evidencia": "Total da conta: R$ 117,40"
+ },
+ {
+  "id": "q10",
+  "split": "teste",
+  "tipo": "parafrase",
+  "pergunta": "Quantos metros cúbicos de água eu gastei?",
+  "fonte": "conta_agua.txt",
+  "evidencia": "Consumo do mês: 11 m³"
+ },
+ {
+  "id": "q11",
+  "split": "ajuste",
+  "tipo": "literal",
+  "pergunta": "Qual a data de vencimento da água?",
+  "fonte": "conta_agua.txt",
+  "evidencia": "Data de vencimento: 18/10/2026"
+ },
+ {
+  "id": "q12",
+  "split": "teste",
+  "tipo": "literal",
+  "pergunta": "Quanto pago de esgoto?",
+  "fonte": "conta_agua.txt",
+  "evidencia": "Tarifa de esgoto"
+ },
+ {
+  "id": "q13",
+  "split": "ajuste",
+  "tipo": "parafrase",
+  "pergunta": "Existe desconto para família de baixa renda na conta de água?",
+  "fonte": "conta_agua.txt",
+  "evidencia": "Tarifa social"
+ },
+ {
+  "id": "q14",
+  "split": "teste",
+  "tipo": "parafrase",
+  "pergunta": "Quem paga o conserto de vazamento dentro do apartamento?",
+  "fonte": "conta_agua.txt",
+  "evidencia": "responsabilidade do morador"
+ },
+ {
+  "id": "q15",
+  "split": "ajuste",
+  "tipo": "literal",
+  "pergunta": "Qual o valor do aluguel?",
+  "fonte": "contrato_aluguel.txt",
+  "evidencia": "R$ 1.850,00"
+ },
+ {
+  "id": "q16",
+  "split": "teste",
+  "tipo": "literal",
+  "pergunta": "Até que dia preciso pagar o aluguel?",
+  "fonte": "contrato_aluguel.txt",
+  "evidencia": "até o dia 5 de cada mês"
+ },
+ {
+  "id": "q17",
+  "split": "ajuste",
+  "tipo": "literal",
+  "pergunta": "Quando o contrato de locação termina?",
+  "fonte": "contrato_aluguel.txt",
+  "evidencia": "término em 31/08/2028"
+ },
+ {
+  "id": "q18",
+  "split": "teste",
+  "tipo": "literal",
+  "pergunta": "Como é feito o reajuste do aluguel?",
+  "fonte": "contrato_aluguel.txt",
+  "evidencia": "IGP-M"
+ },
+ {
+  "id": "q19",
+  "split": "ajuste",
+  "tipo": "parafrase",
+  "pergunta": "Posso devolver o apartamento antes do fim do contrato?",
+  "fonte": "contrato_aluguel.txt",
+  "evidencia": "multa de três aluguéis"
+ },
+ {
+  "id": "q20",
+  "split": "teste",
+  "tipo": "parafrase",
+  "pergunta": "Se eu for transferida no trabalho para outra cidade pago multa?",
+  "fonte": "contrato_aluguel.txt",
+  "evidencia": "transferência de trabalho"
+ },
+ {
+  "id": "q21",
+  "split": "ajuste",
+  "tipo": "literal",
+  "pergunta": "Quanto foi a caução?",
+  "fonte": "contrato_aluguel.txt",
+  "evidencia": "R$ 5.550,00"
+ },
+ {
+  "id": "q22",
+  "split": "teste",
+  "tipo": "literal",
+  "pergunta": "Quem paga o IPTU?",
+  "fonte": "contrato_aluguel.txt",
+  "evidencia": "IPTU"
+ },
+ {
+  "id": "q23",
+  "split": "ajuste",
+  "tipo": "literal",
+  "pergunta": "Quanto custa o condomínio?",
+  "fonte": "contrato_aluguel.txt",
+  "evidencia": "R$ 420,00"
+ },
+ {
+  "id": "q24",
+  "split": "teste",
+  "tipo": "parafrase",
+  "pergunta": "Posso ter um cachorro pequeno no apartamento?",
+  "fonte": "contrato_aluguel.txt",
+  "evidencia": "animais de pequeno porte"
+ },
+ {
+  "id": "q25",
+  "split": "ajuste",
+  "tipo": "parafrase",
+  "pergunta": "Preciso de autorização para fazer obra?",
+  "fonte": "contrato_aluguel.txt",
+  "evidencia": "autorização por escrito do locador"
+ },
+ {
+  "id": "q26",
+  "split": "teste",
+  "tipo": "literal",
+  "pergunta": "Qual a velocidade da internet contratada?",
+  "fonte": "plano_internet.txt",
+  "evidencia": "500 Mbps"
+ },
+ {
+  "id": "q27",
+  "split": "ajuste",
+  "tipo": "literal",
+  "pergunta": "Quanto custa a internet com débito automático?",
+  "fonte": "plano_internet.txt",
+  "evidencia": "R$ 89,90"
+ },
+ {
+  "id": "q28",
+  "split": "teste",
+  "tipo": "parafrase",
+  "pergunta": "Tem multa se eu cancelar a fibra agora?",
+  "fonte": "plano_internet.txt",
+  "evidencia": "multa proporcional aos meses restantes"
+ },
+ {
+  "id": "q29",
+  "split": "ajuste",
+  "tipo": "literal",
+  "pergunta": "Quando acaba a fidelidade da internet?",
+  "fonte": "plano_internet.txt",
+  "evidencia": "Fidelidade: 12 meses"
+ },
+ {
+  "id": "q30",
+  "split": "teste",
+  "tipo": "literal",
+  "pergunta": "O que acontece se eu não devolver o roteador?",
+  "fonte": "plano_internet.txt",
+  "evidencia": "taxa de R$ 250,00"
+ },
+ {
+  "id": "q31",
+  "split": "ajuste",
+  "tipo": "parafrase",
+  "pergunta": "Se eu me mudar a internet vai junto?",
+  "fonte": "plano_internet.txt",
+  "evidencia": "Mudança de endereço"
+ },
+ {
+  "id": "q32",
+  "split": "teste",
+  "tipo": "parafrase",
+  "pergunta": "Recebo desconto se a conexão cair por mais de um dia?",
+  "fonte": "plano_internet.txt",
+  "evidencia": "fora do ar por mais de 24 horas"
+ },
+ {
+  "id": "q33",
+  "split": "ajuste",
+  "tipo": "literal",
+  "pergunta": "Quanto é a mensalidade do plano de saúde?",
+  "fonte": "plano_saude.txt",
+  "evidencia": "R$ 389,00"
+ },
+ {
+  "id": "q34",
+  "split": "teste",
+  "tipo": "parafrase",
+  "pergunta": "Quanto pago quando faço uma consulta pelo convênio?",
+  "fonte": "plano_saude.txt",
+  "evidencia": "paga 30% do valor do procedimento"
+ },
+ {
+  "id": "q35",
+  "split": "ajuste",
+  "tipo": "parafrase",
+  "pergunta": "Quando posso usar o plano para fazer uma ressonância?",
+  "fonte": "plano_saude.txt",
+  "evidencia": "ressonância e tomografia: 180 dias"
+ },
+ {
+  "id": "q36",
+  "split": "teste",
+  "tipo": "literal",
+  "pergunta": "Qual a carência para parto?",
+  "fonte": "plano_saude.txt",
+  "evidencia": "Parto: 300 dias"
+ },
+ {
+  "id": "q37",
+  "split": "ajuste",
+  "tipo": "parafrase",
+  "pergunta": "O plano tem reembolso de consulta particular?",
+  "fonte": "plano_saude.txt",
+  "evidencia": "não oferece reembolso"
+ },
+ {
+  "id": "q38",
+  "split": "teste",
+  "tipo": "parafrase",
+  "pergunta": "Tem consulta por vídeo no convênio?",
+  "fonte": "plano_saude.txt",
+  "evidencia": "Telemedicina"
+ },
+ {
+  "id": "q39",
+  "split": "ajuste",
+  "tipo": "literal",
+  "pergunta": "Quanto custa a mensalidade do curso de inglês?",
+  "fonte": "curso_ingles.txt",
+  "evidencia": "R$ 320,00"
+ },
+ {
+  "id": "q40",
+  "split": "teste",
+  "tipo": "parafrase",
+  "pergunta": "Tem desconto se eu pagar o curso antes?",
+  "fonte": "curso_ingles.txt",
+  "evidencia": "Desconto de pontualidade"
+ },
+ {
+  "id": "q41",
+  "split": "ajuste",
+  "tipo": "parafrase",
+  "pergunta": "Posso pausar o curso de idiomas por um tempo?",
+  "fonte": "curso_ingles.txt",
+  "evidencia": "Trancamento"
+ },
+ {
+  "id": "q42",
+  "split": "teste",
+  "tipo": "literal",
+  "pergunta": "Quanto preciso de presença para ganhar o certificado?",
+  "fonte": "curso_ingles.txt",
+  "evidencia": "75% de presença"
+ },
+ {
+  "id": "q43",
+  "split": "ajuste",
+  "tipo": "literal",
+  "pergunta": "Qual o valor do IPVA?",
+  "fonte": "ipva_carro.txt",
+  "evidencia": "R$ 1.236,00"
+ },
+ {
+  "id": "q44",
+  "split": "teste",
+  "tipo": "literal",
+  "pergunta": "Quando vence o licenciamento do carro?",
+  "fonte": "ipva_carro.txt",
+  "evidencia": "vencimento em 30/04/2026"
+ },
+ {
+  "id": "q45",
+  "split": "ajuste",
+  "tipo": "parafrase",
+  "pergunta": "Qual a franquia do seguro do automóvel em batida?",
+  "fonte": "ipva_carro.txt",
+  "evidencia": "Franquia em caso de colisão"
+ },
+ {
+  "id": "q46",
+  "split": "teste",
+  "tipo": "parafrase",
+  "pergunta": "Quando devo trocar o óleo do veículo de novo?",
+  "fonte": "ipva_carro.txt",
+  "evidencia": "Próxima revisão prevista"
+ }
+]

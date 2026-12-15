@@ -1,0 +1,28 @@
+VIDA PLENA SAÚDE — RESUMO DO PLANO DE SAÚDE
+Documento fictício para avaliação do LifeAdmin AI.
+
+Plano: Essencial Enfermaria, abrangência estadual, com coparticipação.
+Titular: Morador Exemplo. Início da vigência: 01/02/2026.
+Mensalidade atual do titular: R$ 389,00, com vencimento todo dia 20.
+
+Coparticipação: em consultas e exames simples o beneficiário paga 30% do valor do procedimento, limitado a R$ 60,00 por procedimento.
+Internações e cirurgias não têm coparticipação.
+
+Carências:
+Urgência e emergência: 24 horas.
+Consultas e exames simples: 30 dias.
+Exames complexos, como ressonância e tomografia: 180 dias.
+Internações e cirurgias: 180 dias.
+Parto: 300 dias a partir do início da vigência.
+Doenças e lesões preexistentes declaradas: cobertura parcial temporária de 24 meses para procedimentos de alta complexidade ligados a elas.
+
+Reajuste: a mensalidade muda uma vez por ano, no mês de aniversário do contrato, e também quando o beneficiário muda de faixa etária.
+As faixas etárias seguem a regulamentação vigente.
+
+Rede credenciada: a lista de hospitais e laboratórios está no aplicativo do plano.
+Reembolso: este plano não oferece reembolso de consultas fora da rede.
+
+Cancelamento: o titular pode cancelar a qualquer momento pelo aplicativo, sem multa depois de 12 meses de contrato.
+Atraso: com mais de 60 dias de atraso, somados ou não, no período de 12 meses, o plano pode ser suspenso após notificação.
+
+Telemedicina: consultas por vídeo estão incluídas, sem coparticipação, 24 horas por dia.

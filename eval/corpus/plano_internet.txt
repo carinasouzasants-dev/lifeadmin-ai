@@ -1,0 +1,25 @@
+FIBRANET — CONTRATO DE INTERNET RESIDENCIAL
+Documento fictício para avaliação do LifeAdmin AI.
+
+Plano contratado: Fibra 500 Mega, com Wi-Fi 6 incluso.
+Velocidade de download: 500 Mbps. Velocidade de upload: 250 Mbps.
+Garantia mínima de velocidade: 80% da contratada, na média mensal.
+
+Mensalidade: R$ 99,90. Com débito automático, desconto de R$ 10,00, ficando R$ 89,90.
+Vencimento da fatura: todo dia 10.
+Instalação: gratuita para quem aceita a fidelidade.
+
+Fidelidade: 12 meses a partir da instalação, feita em 15/04/2026.
+Cancelamento antes do fim da fidelidade gera multa proporcional aos meses restantes, limitada a R$ 300,00.
+Depois de 12 meses o cliente pode cancelar sem multa, pedindo pelo aplicativo ou pela central.
+
+Mudança de endereço: a transferência é gratuita se houver cobertura da fibra no novo endereço.
+Sem cobertura no novo endereço, o cancelamento é feito sem multa.
+
+Equipamentos: o roteador é emprestado em comodato e deve ser devolvido em até 30 dias após o cancelamento.
+Se o roteador não for devolvido, é cobrada uma taxa de R$ 250,00.
+
+Suporte técnico: atendimento 24 horas pelo aplicativo, chat ou telefone.
+Visita técnica para defeito na rede é gratuita. Visita por problema em equipamento do cliente custa R$ 60,00.
+
+Desconto por indisponibilidade: se a internet ficar fora do ar por mais de 24 horas seguidas, o cliente recebe desconto proporcional na próxima fatura.

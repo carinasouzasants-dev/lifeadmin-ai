@@ -1,0 +1,20 @@
+VEÍCULO — ANOTAÇÕES DO IPVA, LICENCIAMENTO E SEGURO
+Documento fictício para avaliação do LifeAdmin AI.
+
+Carro: hatch 1.0, ano 2019, placa fictícia ABC0D00.
+
+IPVA 2026: valor total de R$ 1.236,00.
+Opção de pagamento à vista com 3% de desconto até 31/01/2026, ficando R$ 1.198,92.
+Ou parcelado em 3 vezes de R$ 412,00, com vencimentos em janeiro, fevereiro e março, conforme o final da placa.
+Final de placa 0: parcelas em 20/01, 20/02 e 20/03.
+
+Licenciamento anual: taxa de R$ 160,00, vencimento em 30/04/2026 para placas com final 0.
+Sem o licenciamento pago, o carro não pode circular e pode ser recolhido em fiscalização.
+
+Seguro do carro: Seguradora Estrada, apólice com vigência de 10/06/2026 a 10/06/2027.
+Prêmio anual: R$ 2.480,00, parcelado em 10 vezes de R$ 248,00 no cartão.
+Franquia em caso de colisão: R$ 3.200,00.
+Assistência 24 horas com guincho de até 200 km e carro reserva por 7 dias.
+
+Manutenção: troca de óleo a cada 10.000 km ou 12 meses; última troca em 15/08/2026, com 48.300 km.
+Próxima revisão prevista com 58.300 km.

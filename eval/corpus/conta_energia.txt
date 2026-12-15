@@ -1,0 +1,37 @@
+COMPANHIA ELÉTRICA DO VALE — FATURA DE ENERGIA ELÉTRICA
+Documento fictício para avaliação do LifeAdmin AI.
+
+Cliente: Morador Exemplo
+Endereço da unidade consumidora: Rua das Acácias, 120, apto 302
+Número da instalação: 0000000000 (fictício)
+Classe: residencial monofásica
+
+Referência: outubro de 2026
+Data da leitura atual: 24/09/2026
+Próxima leitura prevista: 24/10/2026
+Consumo do período: 285 kWh em 30 dias
+Média diária de consumo: 9,5 kWh
+
+Histórico de consumo dos últimos meses:
+maio 240 kWh, junho 262 kWh, julho 298 kWh, agosto 301 kWh, setembro 279 kWh.
+O consumo de julho e agosto foi maior por causa do inverno e do uso de aquecedor.
+
+Bandeira tarifária aplicada no período: bandeira amarela.
+Com a bandeira amarela há um acréscimo por kWh consumido, indicado na composição da fatura.
+
+Composição do valor:
+Energia consumida: R$ 241,30
+Adicional da bandeira amarela: R$ 5,70
+Contribuição de iluminação pública: R$ 24,10
+Tributos (ICMS, PIS e COFINS): R$ 71,70
+Valor total a pagar: R$ 342,80
+
+Vencimento: 25/10/2026.
+Pagamento após o vencimento: multa de 2% sobre o valor e juros de mora de 1% ao mês, cobrados na próxima fatura.
+Em caso de atraso superior a 15 dias, a distribuidora pode programar o corte do fornecimento após aviso prévio.
+
+Formas de pagamento: débito automático, Pix pelo QR Code impresso, aplicativo do banco ou lotéricas.
+Para cadastrar o débito automático, informe o código do cliente no aplicativo do seu banco.
+
+Atendimento: em caso de falta de luz, ligue para o plantão 24 horas pelo número impresso no verso.
+Dica de economia: o chuveiro elétrico e o aquecedor respondem pela maior parte do consumo no inverno.
