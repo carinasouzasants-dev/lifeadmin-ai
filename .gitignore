@@ -98,3 +98,6 @@ dist/
 # =========================================================
 
 .ipynb_checkpoints/
+# Frontend
+web/node_modules/
+web/dist/
